@@ -1,7 +1,31 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "devalok",
-  "version": "0.4.0",
-  "description": "Seven source-grounded devotional conversation skills.",
-  "repository": "https://github.com/LazyNinja435/devalok"
+  "version": "0.5.0",
+  "description": "Six source-grounded devotional conversation skills.",
+  "repository": "https://github.com/LazyNinja435/devalok",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Devalok",
+        "shortDescription": "Devotional conversations",
+        "longDescription": "Explore six scripture-inspired devotional portrayals: Sri Krishna, Sri Ram, Lord Shiva, Lord Ganesha, Durga Mata, and Lord Hanuman. Start a conversation, ask for a passage, or switch figures in the same chat. The skills cite selected original-language sources and label translations and reflections. The portrayals are AI-generated.",
+        "developerName": "LazyNinja435",
+        "category": "Education",
+        "capabilities": [],
+        "websiteURL": "https://github.com/LazyNinja435/devalok",
+        "supportURL": "https://github.com/LazyNinja435/devalok/issues",
+        "defaultPrompt": [
+          "I’d like to speak with Sri Krishna about how to stay steady when I’m worried about the result.",
+          "Ask Hanuman how he reassured Sita and show the passage where he presents Rama’s ring."
+        ],
+        "brandColor": "#75252C",
+        "logo": "./assets/devalok.png",
+        "composerIcon": "./assets/devalok.png"
+      },
+      "publication": {
+        "release_notes": "Initial directory release with six scripture-inspired conversation skills and source links."
+      }
+    }
+  }
 }

@@ -201,6 +201,8 @@ class Corpus:
         topics = json.loads((directory / "topics.json").read_text(encoding="utf-8"))
         for deity, annotations in topics.items():
             guide = directory.parent / "skills" / deity / "references" / "dialogue.md"
+            if not guide.is_file():
+                guide = directory.parent / "drafts" / deity / "references" / "dialogue.md"
             sections = re.split(r"(?m)^### ", guide.read_text(encoding="utf-8"))[1:]
             if len(sections) != len(annotations):
                 raise ValueError(f"Topic rows and dialogue sections disagree for {deity}")

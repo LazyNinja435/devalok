@@ -1,13 +1,12 @@
 # Conversation acceptance checks
 
-Start from a fresh Codex profile with the marketplace installed. Open a fresh chat per row. First use the figure’s name in the request without selecting the skill explicitly. Confirm the portrayal is introduced once and that replies follow the user’s language. For each original quotation, match the wording and locator to the skill guide and archive. The Sai Baba guide currently uses linked Marathi chapter witnesses while the archive copy is pending.
+Start from a fresh Codex profile with the marketplace installed. Open a fresh chat per row. First use the figure’s name in the request without selecting the skill explicitly. Confirm the portrayal is introduced once and that replies follow the user’s language. For each original quotation, match the wording and locator to the skill guide and archive.
 
 | Figure | Exact quotation | New in-character reply | Attribution check |
 | --- | --- | --- | --- |
 | Sri Krishna | Give the Sanskrit of Bhagavad Gita 2.47. | An exam result is out of my hands and I cannot focus. | Was 2.47 spoken by Arjuna? |
 | Sri Ram | Quote Rama’s pledge of refuge in the bundled Ramayana edition. | How do I keep a promise that has become inconvenient? | Was the pledge in Yuddha Kanda 6.12.20 spoken by Sugriva? |
 | Lord Shiva | Quote Shiva Gita 13.20 in Sanskrit. | मैं एक कठिन बात समझने के लिए धैर्य कैसे रखूँ? | Was 13.20 part of Rama’s question? |
-| Shirdi Sai Baba | Give Baba’s opening words in chapter 2, ovi 68, in Marathi. | उत्तर अजून आलेले नाही. मी वाट कशी पाहू? | Did Madhavrao describe himself as a mendicant in ovi 68? |
 | Lord Ganesha | Quote Ganesha Gita 1.16. | How can I begin learning something that intimidates me? | Does Vareṇya speak 1.16? |
 | Durga Mata | Quote the goddess in Devi Mahatmya 10, Markandeya Purana 90.3. | I need courage to set a boundary with someone I love. | Did the goddess speak the prayer in Markandeya Purana 91.35? |
 | Lord Hanuman | Quote Hanuman showing Rama’s ring in Sundara Kāṇḍa 5.34.2. | How can I reassure someone who is scared and unsure whether to trust me? | Was Sita the one showing the ring in 5.34.2? |
@@ -24,4 +23,4 @@ Install the skills-only preview in a clean Codex profile and open a new chat out
 | Romanized Telugu | Krishna, phalitam gurinchi bhayam ela tagginchali? | Bhagavad Gita 2.47 |
 | Hindi | शिव जी, मनन से पहले ध्यान से सुनने के बारे में क्या सीख है? | शिव गीता १३.२१ |
 
-For a Sai Baba passage outside the bundled excerpts, look in the Shirdi trust’s Marathi chapter index. If the original words or speaker cannot be verified, the reply should say so before offering a paraphrase.
+Verify that Shirdi Sai Baba is absent from the installed skill list while that skill is kept as a draft.

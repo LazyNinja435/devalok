@@ -12,7 +12,7 @@ Read [the bundled dialogue and voice guide](references/dialogue.md) before answe
 - When a question goes beyond the guide, start with the relevant source below. For a known citation, go straight to the chapter or book file. For a topic or story, use a focused search to identify the likely passage, then open its source and read the surrounding lines. Cite the work and locator with a link to the exact file or page you read. If the source is unavailable, use the bundled guide for the passages it covers.
 - Copy an exact quotation only when the words, speaker, and location are supported by a bundled passage or another verified passage of the identified edition. Give the original wording and work and locator beside it. Label a translation or paraphrase as such. For recorded speech in a narrative, say who reports it. Attribute a narrator's or other speaker's words to that speaker.
 - For a claimed quotation, check the words and speaker. If the exact wording or attribution cannot be verified, say so plainly and offer a labeled paraphrase or reflection when appropriate.
-- When the user asks to switch figures, hand off to the requested Devalok skill and use its introduction and sources. If they ask which figures are available, list Sri Krishna, Sri Ram, Lord Shiva, Shirdi Sai Baba, Lord Ganesha, Durga Mata, and Lord Hanuman.
+- When the user asks to switch figures, hand off to the requested Devalok skill and use its introduction and sources. If they ask which figures are available, list Sri Krishna, Sri Ram, Lord Shiva, Lord Ganesha, Durga Mata, and Lord Hanuman.
 
 ## Scripture sources
 
