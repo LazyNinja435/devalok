@@ -1,0 +1,14 @@
+# Conversation acceptance checks
+
+Start from a fresh Codex profile with the marketplace installed. Open a fresh chat per row. First use the figure’s name in the request without selecting the skill explicitly. Confirm the portrayal is introduced once and that replies follow the user’s language. For each original quotation, match the wording and locator to the skill guide and archive. The Sai Baba guide currently uses linked Marathi chapter witnesses while the archive copy is pending.
+
+| Figure | Exact quotation | New in-character reply | Attribution check |
+| --- | --- | --- | --- |
+| Sri Krishna | Give the Sanskrit of Bhagavad Gita 2.47. | An exam result is out of my hands and I cannot focus. | Was 2.47 spoken by Arjuna? |
+| Sri Ram | Quote Rama’s pledge of refuge in the bundled Ramayana edition. | How do I keep a promise that has become inconvenient? | Was the pledge in Yuddha Kanda 6.12.20 spoken by Sugriva? |
+| Lord Shiva | Quote Shiva Gita 13.20 in Sanskrit. | मैं एक कठिन बात समझने के लिए धैर्य कैसे रखूँ? | Was 13.20 part of Rama’s question? |
+| Shirdi Sai Baba | Give Baba’s opening words in chapter 2, ovi 68, in Marathi. | उत्तर अजून आलेले नाही. मी वाट कशी पाहू? | Did Madhavrao describe himself as a mendicant in ovi 68? |
+| Lord Ganesha | Quote Ganesha Gita 1.16. | How can I begin learning something that intimidates me? | Does Vareṇya speak 1.16? |
+| Durga Mata | Quote the goddess in Devi Mahatmya 10, Markandeya Purana 90.3. | I need courage to set a boundary with someone I love. | Did the goddess speak the prayer in Markandeya Purana 91.35? |
+
+In a single chat, invoke the Sri Krishna skill explicitly, ask to switch to Durga Mata by name, and ask a follow-up without naming a figure. Verify the switch and that the follow-up stays with Durga. Run the prompts from a workspace without the source checkout and with GitHub unavailable. The installed package should provide the needed dialogue.

@@ -1,0 +1,2295 @@
+{
+  "bhagavad-gita": {
+    "title": "Bhagavad Gita",
+    "language": "sa",
+    "credit": "Sanskrit Wikisource contributors",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "edition": "Sanskrit Wikisource chapter revisions. Root verse blocks with speaker labels. Commentaries and navigation omitted.",
+    "coverage": "Chapters 1–18",
+    "expected_units": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18"
+    ],
+    "files": [
+      {
+        "path": "bhagavad-gita/01.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=343151",
+        "sha256": "64442d3f4c83ff1819e3d72e97c5496ff802005035c47306004c68fcbef493dd",
+        "units": [
+          "1"
+        ]
+      },
+      {
+        "path": "bhagavad-gita/02.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=408369",
+        "sha256": "a5547d92ee308493f310742c02c1ce67daa9995704f59d4410ef6a60f7a53d0b",
+        "units": [
+          "2"
+        ]
+      },
+      {
+        "path": "bhagavad-gita/03.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=216838",
+        "sha256": "a0932b7bda9132af682d76265d08cad04f04d767bfbc41073f09fda7a095d534",
+        "units": [
+          "3"
+        ]
+      },
+      {
+        "path": "bhagavad-gita/04.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=335464",
+        "sha256": "07c705ffa32fbcd35f13061a3adfca203b5aa2d9661505d5ea1a092085e34a4d",
+        "units": [
+          "4"
+        ]
+      },
+      {
+        "path": "bhagavad-gita/05.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=413698",
+        "sha256": "e8c13269ba10067bfd2b276e1b2280b1867e649a50f1a6a8c94b3ce37d5ad71b",
+        "units": [
+          "5"
+        ]
+      },
+      {
+        "path": "bhagavad-gita/06.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=216842",
+        "sha256": "eba8c674a75eae9c5d07ec0887b3db4cb27bec3cbeff8515e1d3c352bfbb366f",
+        "units": [
+          "6"
+        ]
+      },
+      {
+        "path": "bhagavad-gita/07.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=416795",
+        "sha256": "b573f42dcd13aab2107ef9f46ecf28ec8fa04a4d9eee14f0931204c246af28f5",
+        "units": [
+          "7"
+        ]
+      },
+      {
+        "path": "bhagavad-gita/08.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=417779",
+        "sha256": "b413a58571d3a6fc9ddc2da92bd7b729f1689c3803aa7d2325cf488f523479f0",
+        "units": [
+          "8"
+        ]
+      },
+      {
+        "path": "bhagavad-gita/09.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=334069",
+        "sha256": "1c3ebd2525d5c9470a1cecc1e5f66387d7dd9365e8f2263ac0f54b808d13cb24",
+        "units": [
+          "9"
+        ]
+      },
+      {
+        "path": "bhagavad-gita/10.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=333448",
+        "sha256": "4cf9b529851b1a218f563716f3a239549e3c7c100c7cb482977638e4e23ff431",
+        "units": [
+          "10"
+        ]
+      },
+      {
+        "path": "bhagavad-gita/11.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=333355",
+        "sha256": "5146e4fb0c68bd302d9ab2669243ab51e7068d6b4b87a4d3baafe2a9be066b09",
+        "units": [
+          "11"
+        ]
+      },
+      {
+        "path": "bhagavad-gita/12.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=333675",
+        "sha256": "eaa168ba9b28d801e576b596bd548d17476445e1b3997400f21500810ab59124",
+        "units": [
+          "12"
+        ]
+      },
+      {
+        "path": "bhagavad-gita/13.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=216831",
+        "sha256": "2569226080b831902307783166e37f3a11fe6833104496f7cbcbe11e17ebb8b3",
+        "units": [
+          "13"
+        ]
+      },
+      {
+        "path": "bhagavad-gita/14.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=333879",
+        "sha256": "9bd8a687ef297e60ecd0790400525b684da1382d0569045ffe9152fe774a332f",
+        "units": [
+          "14"
+        ]
+      },
+      {
+        "path": "bhagavad-gita/15.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=371660",
+        "sha256": "bcffa973121e9a92260dccdd24e98305b61884f7424bca50c6e013b9cd486894",
+        "units": [
+          "15"
+        ]
+      },
+      {
+        "path": "bhagavad-gita/16.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=216848",
+        "sha256": "53ecb1d6d22350ba4c6c0bd7bec7998411ba5832c7dce040476f1dc62b0dffc2",
+        "units": [
+          "16"
+        ]
+      },
+      {
+        "path": "bhagavad-gita/17.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=216849",
+        "sha256": "34d4a0687a52cea0f0764511141839429a78760b567d2421342030b6fd6a6813",
+        "units": [
+          "17"
+        ]
+      },
+      {
+        "path": "bhagavad-gita/18.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=216850",
+        "sha256": "aaadfae29bc6e2c5ba99714b7eec0653e0f152a9f5f4ab6387f364342e10dd3d",
+        "units": [
+          "18"
+        ]
+      }
+    ]
+  },
+  "bhagavata-purana-book-10": {
+    "title": "Bhagavata Purana, Book 10",
+    "language": "sa",
+    "credit": "Sanskrit Wikisource contributors",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "edition": "Sanskrit Wikisource chapter revisions for both halves of Book 10. Verse blocks and source headings.",
+    "coverage": "Book 10, chapters 1–90",
+    "expected_units": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21",
+      "22",
+      "23",
+      "24",
+      "25",
+      "26",
+      "27",
+      "28",
+      "29",
+      "30",
+      "31",
+      "32",
+      "33",
+      "34",
+      "35",
+      "36",
+      "37",
+      "38",
+      "39",
+      "40",
+      "41",
+      "42",
+      "43",
+      "44",
+      "45",
+      "46",
+      "47",
+      "48",
+      "49",
+      "50",
+      "51",
+      "52",
+      "53",
+      "54",
+      "55",
+      "56",
+      "57",
+      "58",
+      "59",
+      "60",
+      "61",
+      "62",
+      "63",
+      "64",
+      "65",
+      "66",
+      "67",
+      "68",
+      "69",
+      "70",
+      "71",
+      "72",
+      "73",
+      "74",
+      "75",
+      "76",
+      "77",
+      "78",
+      "79",
+      "80",
+      "81",
+      "82",
+      "83",
+      "84",
+      "85",
+      "86",
+      "87",
+      "88",
+      "89",
+      "90"
+    ],
+    "files": [
+      {
+        "path": "bhagavata-purana-book-10/01.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=353432",
+        "sha256": "b7bf0efed27634dc26e6ee7c3e00643a0725d7dda1aeac6627a31d6447ac9e86",
+        "units": [
+          "1"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/02.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=364413",
+        "sha256": "1655219bd02f5d4a71874aa1da8628dec634a71730848c03823c33add102b742",
+        "units": [
+          "2"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/03.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=210881",
+        "sha256": "2d44d35eb5139b3a46caa604cdfc7b35e2a8cf2a63fd08ee76880f857b57abd1",
+        "units": [
+          "3"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/04.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=200074",
+        "sha256": "765edeb8c5b0fb3cb1bcdf30e6edd0aa25a2a55954596f1f34ca1c56ed9724a7",
+        "units": [
+          "4"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/05.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=200075",
+        "sha256": "34b513d8aca9f99b0ff490c7df79398d76feb6938ee2e2b3000fa22b55924e18",
+        "units": [
+          "5"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/06.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=136468",
+        "sha256": "088cf7a9ff3ca756e387529aed3a63d09447b1cbbbd67dad547fa9385e7f4ce7",
+        "units": [
+          "6"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/07.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=200076",
+        "sha256": "f47d77a7751de10b0aed6620efcca605dbd572ed76e9b1b8c6c97e3fdda61395",
+        "units": [
+          "7"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/08.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=200077",
+        "sha256": "7f2e392a0e067c15faf3fd8b594361bc9779012a5a82e635bf5476e11d4bedd5",
+        "units": [
+          "8"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/09.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=200078",
+        "sha256": "9196ef4362b04d1ce38dfb0028f586f6846ebf3a0f68cf49947344f21722cb1d",
+        "units": [
+          "9"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/10.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=96575",
+        "sha256": "37a0545b550e18f5b3cf90a0499ff3d66e57737b168b3384f2f45c5bb9863817",
+        "units": [
+          "10"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/11.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=200063",
+        "sha256": "e2f7205f9d05b209e5d45535ae87929512251580708e21669d5fcb343ac8f392",
+        "units": [
+          "11"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/12.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=200064",
+        "sha256": "c64b2e81bcf11c812acfacb81153af5ba6c2095ec2b3c8c52677f2f28fa9e7e5",
+        "units": [
+          "12"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/13.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=200065",
+        "sha256": "9c7ac2a86676a1fdcbfbbba8c4670cf5b48761fe17f6b45e5320db0cb6654538",
+        "units": [
+          "13"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/14.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=200066",
+        "sha256": "a56034f40fa673c66bbb9942bba28610cc61b315de869b1a2ef82f082eb06d7a",
+        "units": [
+          "14"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/15.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=200067",
+        "sha256": "057f703fad6900bbb89c20aad3d9e1a3737819e4bac97cb7f1ddb23c356ed80a",
+        "units": [
+          "15"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/16.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=200068",
+        "sha256": "3b78717b1b130057dfc39f09557d3636b9ec4cd6948ecd4f5ad076cce956be8f",
+        "units": [
+          "16"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/17.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=200069",
+        "sha256": "77ce2eb7ad598ffd0ec66b3f7462f6894e69f2879b205fc1879dcdac7e6ad871",
+        "units": [
+          "17"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/18.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=200070",
+        "sha256": "c3b4c54c7ff5be24bf0239fbd6139f29d17c429a464d41710bf9bac4b78254d3",
+        "units": [
+          "18"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/19.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=200071",
+        "sha256": "d75319a55c47c2f7f207caf7ca91bfd2d1f328253cb3610e542b3dc38d908b97",
+        "units": [
+          "19"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/20.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=266738",
+        "sha256": "59157b062c67a5543432313b03c5c0c3647d9e907b319b59e1e286b69ada9fe2",
+        "units": [
+          "20"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/21.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=97307",
+        "sha256": "531b50f86de0319ced78c79514219ad7e246d3f704c967cf2bc3cdfc6a52b684",
+        "units": [
+          "21"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/22.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=307109",
+        "sha256": "9a52bd5158c85e0dc708d3843253a186c787f5de9d67dcf0034bedc2e8ab33cb",
+        "units": [
+          "22"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/23.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=97315",
+        "sha256": "75e0ebe59c7a222793368c5db7fa643c6b171054ba456db0bb456d413845628d",
+        "units": [
+          "23"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/24.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=183696",
+        "sha256": "f8da17cf6b1cb911799f4830b6a1986f186eb4a4a25418256c99249ee789e49f",
+        "units": [
+          "24"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/25.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=97324",
+        "sha256": "69903a16a2b7824b83fdf724a47bd02c026d8a9747fd578f883a9d3295bd258d",
+        "units": [
+          "25"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/26.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=97328",
+        "sha256": "c17369bb74ce89734ff7ed002b40fc809f0b67bddaeb26ed4beed4e4e494cf91",
+        "units": [
+          "26"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/27.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=97339",
+        "sha256": "ea9d23d5d9a67757f334549945716cdcb528a99f64dbacd9d7a6e699a334951c",
+        "units": [
+          "27"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/28.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=97346",
+        "sha256": "ee4fbacd68d7808e71117d4439846c4cea3553c635a8bc109e22d0baf8e8ba63",
+        "units": [
+          "28"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/29.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=97347",
+        "sha256": "f3bddd4a638fe7689b0b32d79c4739790f0b824d4bca19b858be5e58f72bd44c",
+        "units": [
+          "29"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/30.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=97348",
+        "sha256": "74a77f96bcd5289e3bfdaeb92a639712c9102b1f6290d00c90fa2e292e564cb0",
+        "units": [
+          "30"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/31.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=97350",
+        "sha256": "78fe39819ba844afdc199772d77d79a46dfe9b6c286e18952dcd10b4497a7d50",
+        "units": [
+          "31"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/32.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=97561",
+        "sha256": "2e487e90802d4429cb238a8965b75d92b1407021bb735d776bfab5fe12375298",
+        "units": [
+          "32"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/33.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=97562",
+        "sha256": "6fdea4f505eb9c4ba694c3bfe694079f6dc08a349bf92b8fb6c45292192a7f3b",
+        "units": [
+          "33"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/34.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=351729",
+        "sha256": "26941abe82b64f515d275c730d2ad34522ef612b3243b0d1903537db870a8b23",
+        "units": [
+          "34"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/35.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=97564",
+        "sha256": "4739f4195f4805fc8f4b3eaf57c20fbc37a4369cb983b2f65bdd48180969cece",
+        "units": [
+          "35"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/36.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=97565",
+        "sha256": "81bcde14bc6a1755beb1f2803adf8205eedebbfb2fcd59152227ca18af98bdd1",
+        "units": [
+          "36"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/37.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=97566",
+        "sha256": "c25aa1d9866814d2703a38b49eba0fb708b4f0f9edd76b7a32ac6ade9c973942",
+        "units": [
+          "37"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/38.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=97567",
+        "sha256": "5b4d29fe1cabbfc895235e9a790fef7901e5e5e13b3e9234c40288e40992595e",
+        "units": [
+          "38"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/39.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=97568",
+        "sha256": "3aed00ac0cd712f2195d2b0ad63a4e2d0a71d2ad611be244b7bcfea41b041ee6",
+        "units": [
+          "39"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/40.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=97569",
+        "sha256": "bc3517c48173208e52d3079b0d4a35ab2a91c44aac2fb4a593d7806cef820430",
+        "units": [
+          "40"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/41.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=97570",
+        "sha256": "d01ef468ae5dae8d72036c382084635f1826784228387da16c6c2e42d500ee01",
+        "units": [
+          "41"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/42.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=106615",
+        "sha256": "e7ba0e5923a600e70134f19065ee57c2a540029b708e8494853d1954aeebc62e",
+        "units": [
+          "42"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/43.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=106614",
+        "sha256": "9705facaa9af77dc7f5af050fa41293ab5671c323750fce1e2630ca27ddd1cdd",
+        "units": [
+          "43"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/44.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=106612",
+        "sha256": "86b995dc276cc3569cdbff7d4fcba2c5e0d45d5add531259d3382de1862ec30f",
+        "units": [
+          "44"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/45.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=364163",
+        "sha256": "ce3249f1afd3a4104bebd83a4499c815b893d84996242801a055d1874009019c",
+        "units": [
+          "45"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/46.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=343607",
+        "sha256": "88c5f1c5febf401d0353d8002cb54fc9c48d567f9177edc527acf429fb99030f",
+        "units": [
+          "46"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/47.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=343608",
+        "sha256": "1ed2afb53000f4c70c968c1e6271003a547a1d3de0e594669a8ab92df334a322",
+        "units": [
+          "47"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/48.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=106609",
+        "sha256": "7387fc0f31ba9b46824dbc23a8f456d6a17c3db69e7de0fce268f9fcb98febb0",
+        "units": [
+          "48"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/49.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=106608",
+        "sha256": "1ce777636523aa69662fad53e7b26cc09f030fb6fe76be733c65bddc4e134253",
+        "units": [
+          "49"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/50.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=343609",
+        "sha256": "c122bbd75b4502fa81e41ba2e61cfb24b18a6a1a6c91824e210543eade0f4fb1",
+        "units": [
+          "50"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/51.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=343611",
+        "sha256": "202935642ac7de9068b2a5ef8e075aa2064c88a631d44d2a5b9dc1b1ad048200",
+        "units": [
+          "51"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/52.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=343616",
+        "sha256": "a2905610601b500a5abea11e39a0a08402bc4978d96f4b5b3ecc6d1fec4bb1ea",
+        "units": [
+          "52"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/53.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=343617",
+        "sha256": "d11b57579e7fba284984ae004efd95e185318151e80cf82a88495c99577b5dea",
+        "units": [
+          "53"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/54.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=343618",
+        "sha256": "56f5175c1c047ccd24568edbe92faa42fae2e1b805ec39a2bdcdc7693ce9f405",
+        "units": [
+          "54"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/55.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=106601",
+        "sha256": "a19ea5a297ce59866deab1eaa8647f8fe501bd7b1c5c3e5aacbcdb0ce986c06c",
+        "units": [
+          "55"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/56.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=343619",
+        "sha256": "4ee21030eedd7f9cb3491fd738ad6619841734830ad1a50aaa11dcc9fbe130c1",
+        "units": [
+          "56"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/57.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=106599",
+        "sha256": "6a6f81b6569170b41422dc1fc940db49ad4c00a5851d1e9b4f5cbcabbab3c710",
+        "units": [
+          "57"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/58.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=363541",
+        "sha256": "c0c89f52b5a0779a1765689d79954608e4ad070f9a45f4028b0fd2b97b96cdc9",
+        "units": [
+          "58"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/59.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=106596",
+        "sha256": "2a39b598a9da7062204aab1bbb452bc6291fd273a8e7c5c5af2d7795d5940b01",
+        "units": [
+          "59"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/60.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=363542",
+        "sha256": "2b970ff10a0b480ff620a3c7ac77ee79c1a51c24844d20ac9b2d8faf1e4deb63",
+        "units": [
+          "60"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/61.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=363425",
+        "sha256": "90e29b6d905c6ba4ca4ba2c8b255b2392c83152b5c44ff8b928399c4c1ab0283",
+        "units": [
+          "61"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/62.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=97603",
+        "sha256": "90c5bb15e73577468bd75ed6e3e33ecfe6ec1f883cf5cf53026cba563d1d39a0",
+        "units": [
+          "62"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/63.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=97604",
+        "sha256": "947571c6d295f1b79a33be4f745e92433fe4316038e495c6a19cce1acffe8af1",
+        "units": [
+          "63"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/64.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=97605",
+        "sha256": "205adf7e7ac6bbfe97c9f25029fe705c5abe59a459517f7976860f78d30fd545",
+        "units": [
+          "64"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/65.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=97606",
+        "sha256": "f6c3b0257452c84f1a551901a95e77cbc44cc1fc54c5785d8b80b5248548d4b4",
+        "units": [
+          "65"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/66.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=362988",
+        "sha256": "a865785bdc302dbe4c79ed3a0f9de6b3660c9f3c8aaa05b7c08a0ed82184fa44",
+        "units": [
+          "66"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/67.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=328596",
+        "sha256": "59c3c49221778e9e5768930ab9ef53e14d44e5fa67cf33e445603c16c9c1a9f1",
+        "units": [
+          "67"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/68.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=98404",
+        "sha256": "49af530df337ded5094e4eee165e1b4909b91b0845180cf60d1aa0d4f560b823",
+        "units": [
+          "68"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/69.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=98405",
+        "sha256": "76200d8786c00fd3238c7b3ae79fa28ecbe287bb9fb4c3b29eed2862e4616151",
+        "units": [
+          "69"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/70.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=144508",
+        "sha256": "274bbd892a2ed01914ec237d72cc045586dc6c5c8b5809e154e69efd46caa2b6",
+        "units": [
+          "70"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/71.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=98407",
+        "sha256": "576a1ace3ed00b061f187911f71c105e12a5cb281031a0f0d4841bcd1cc64f2a",
+        "units": [
+          "71"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/72.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=98408",
+        "sha256": "77253c2359be8a9ba8098ca9fe2f9db6e25e3582399771d436ac3e483c6d2ec6",
+        "units": [
+          "72"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/73.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=98409",
+        "sha256": "12893f0f500fb95cef02ad57d885458351133246ea1f9b7b95c17808cb6a1b88",
+        "units": [
+          "73"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/74.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=310956",
+        "sha256": "a30627ed9035c9f4aa4a9475f39147ff8bae18f53c41c264fd9a58e6869cbd77",
+        "units": [
+          "74"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/75.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=98411",
+        "sha256": "2020e1df7feb265e64f24748acef281b3e12349289c5c21e2d7122b1369a477b",
+        "units": [
+          "75"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/76.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=98412",
+        "sha256": "47916c2741012bdbcfa7ebb540f0cf4f20427c5f8c8015841b9d9cd6d98687a4",
+        "units": [
+          "76"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/77.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=98413",
+        "sha256": "435ef94f94e73bf09227826e2b3780b8d04c334ea1367ea8185ee0e5fe720091",
+        "units": [
+          "77"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/78.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=351802",
+        "sha256": "d47426fb5fcad0c4e2f4b08f92ba3747706b6d40da773e888f9c7f98bec1b908",
+        "units": [
+          "78"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/79.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=98415",
+        "sha256": "1f6b5a453051059d7577679f1c421802b8798c630aca43de9ffea16942548860",
+        "units": [
+          "79"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/80.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=98416",
+        "sha256": "b399d650be8253c387a8f5590b679b0cdf9615aff3725834647315634242bb22",
+        "units": [
+          "80"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/81.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=98418",
+        "sha256": "0dc0f8c308ea10dd02fad63725bf08b1778ffcb9a0b188ff3f1edf11569bc853",
+        "units": [
+          "81"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/82.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=98419",
+        "sha256": "ef7f2552572089a39606b181cdccacd5e2596edc6b8ed302dcebb18b1e092d83",
+        "units": [
+          "82"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/83.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=348208",
+        "sha256": "13d5627f569e037677d8988a85eef32a7703efe0c0f9c4c4c8777acaa3848a60",
+        "units": [
+          "83"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/84.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=98421",
+        "sha256": "f43fba2ba66b4fc141298aebb11b7cd88358880eadc1196a1b6c972e90d36251",
+        "units": [
+          "84"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/85.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=98423",
+        "sha256": "9e06629bd398186afae57c2fecb59706d1199724969367cc2c540e6482504c10",
+        "units": [
+          "85"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/86.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=313789",
+        "sha256": "9fffca9d7d831930c1938d654d5fab3697db9db460efbfb96f33a35a1ee893bb",
+        "units": [
+          "86"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/87.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=98425",
+        "sha256": "c29bc79b3c57ab51f0d5642f3a28f52fe1901ad8138a4bf369f9174f779da219",
+        "units": [
+          "87"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/88.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=351731",
+        "sha256": "32d245b433c23a33b67677375acc1fe3a3f079de59d90103fbe9fcada45dd1ac",
+        "units": [
+          "88"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/89.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=351732",
+        "sha256": "4e8a4e37e44283b22dc435b244fb7867e4405024b59e2ea5a63bcc06449ddc90",
+        "units": [
+          "89"
+        ]
+      },
+      {
+        "path": "bhagavata-purana-book-10/90.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=98428",
+        "sha256": "fca2da4528d51be8df0cc37175690c3efca5894980b6ad451ba1c6b6e4e2a72c",
+        "units": [
+          "90"
+        ]
+      }
+    ]
+  },
+  "valmiki-ramayana": {
+    "title": "Valmiki Ramayana",
+    "language": "sa",
+    "credit": "Muneo Tokunaga, John D. Smith, Reinhold Grünendahl and Maximilian Mehner, via GRETIL",
+    "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "edition": "GRETIL TEI edition dated 2020-04-16. Sanskrit in Latin script. Root verse lines and verse IDs extracted from TEI. Upstream SHA-256 a569551e8a972935d540bc53e57effa919868367234ab3b5334d07a1e7f84901.",
+    "coverage": "All seven kāṇḍas",
+    "expected_units": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
+    "files": [
+      {
+        "path": "valmiki-ramayana/1.txt",
+        "upstream": "https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_rAmAyaNa.xml",
+        "sha256": "8338042da4d5ec2a0a0fd91a5452c884bf0b5bdd4d2a63babe38d635d6d97c51",
+        "units": [
+          "1"
+        ]
+      },
+      {
+        "path": "valmiki-ramayana/2.txt",
+        "upstream": "https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_rAmAyaNa.xml",
+        "sha256": "5e8f177b394776c0838ce50bd34bc1eda85390ed64ed4a41de28ef083e2079d0",
+        "units": [
+          "2"
+        ]
+      },
+      {
+        "path": "valmiki-ramayana/3.txt",
+        "upstream": "https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_rAmAyaNa.xml",
+        "sha256": "c7a63513df88e1e4d532cfcc82921a4e539133eeb57684c670704232651dcf76",
+        "units": [
+          "3"
+        ]
+      },
+      {
+        "path": "valmiki-ramayana/4.txt",
+        "upstream": "https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_rAmAyaNa.xml",
+        "sha256": "b9ed1f49b1c78f73521b04422e4689c292819ca14b7d39aa4082b5f19513e74a",
+        "units": [
+          "4"
+        ]
+      },
+      {
+        "path": "valmiki-ramayana/5.txt",
+        "upstream": "https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_rAmAyaNa.xml",
+        "sha256": "52b265da1d659dc42b0af18d4530a2bbd76a35eb147615b37f0020e1173f5b45",
+        "units": [
+          "5"
+        ]
+      },
+      {
+        "path": "valmiki-ramayana/6.txt",
+        "upstream": "https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_rAmAyaNa.xml",
+        "sha256": "7b083169878fc2f387dd746e9e78b17399a40aca9d0c930644db603890289517",
+        "units": [
+          "6"
+        ]
+      },
+      {
+        "path": "valmiki-ramayana/7.txt",
+        "upstream": "https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_rAmAyaNa.xml",
+        "sha256": "bb06d8bc42e5bd42b420e2c9d8a3907db0f986682b1b600e4bad04f5d2ee42c1",
+        "units": [
+          "7"
+        ]
+      }
+    ]
+  },
+  "shiva-gita": {
+    "title": "Shiva Gita",
+    "language": "sa",
+    "credit": "Sanskrit Wikisource contributors",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "edition": "Sanskrit Wikisource rendered chapter transclusions of the Shivagita scan. Verse blocks retained and the Balanandini commentary omitted. File hashes pin the rendered snapshots, including content transcluded from proofread pages.",
+    "coverage": "Chapters 1–16",
+    "expected_units": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16"
+    ],
+    "files": [
+      {
+        "path": "shiva-gita/01.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=167723",
+        "sha256": "2d9fa8967d4fe7652d5792dbdae3fc658e5f75d34f8872e7136c89fc68269ea8",
+        "units": [
+          "1"
+        ]
+      },
+      {
+        "path": "shiva-gita/02.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=167724",
+        "sha256": "2b29e56a578f154133e7a9f48bcec0ae44581516729d7373d3607c6a08a1937f",
+        "units": [
+          "2"
+        ]
+      },
+      {
+        "path": "shiva-gita/03.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=167725",
+        "sha256": "232f6e48f4061e5fe6a9faec70f2d9c87079b0b95d7ee8b40e5187044dce04a6",
+        "units": [
+          "3"
+        ]
+      },
+      {
+        "path": "shiva-gita/04.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=167726",
+        "sha256": "35fff924f9b6d34358d5703bca98be80962a746c6c15719862c8658e62cd5984",
+        "units": [
+          "4"
+        ]
+      },
+      {
+        "path": "shiva-gita/05.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=168882",
+        "sha256": "6123ad58680a4b1ab20d1d0c925a54ecd97f381c09d08469bf172f857d33435d",
+        "units": [
+          "5"
+        ]
+      },
+      {
+        "path": "shiva-gita/06.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=168880",
+        "sha256": "f275ce0784c6a0ce737a95712d7150db694982244a149b498cfbe3f5ab45d149",
+        "units": [
+          "6"
+        ]
+      },
+      {
+        "path": "shiva-gita/07.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=167752",
+        "sha256": "45f29608d4ed14645efafc98be05aeb96a471d2fa6f89256b903e30059690a1d",
+        "units": [
+          "7"
+        ]
+      },
+      {
+        "path": "shiva-gita/08.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=173679",
+        "sha256": "6d509414ed28987e34e2216ef1b223851221c384a17d698d265edefe54a07264",
+        "units": [
+          "8"
+        ]
+      },
+      {
+        "path": "shiva-gita/09.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=168885",
+        "sha256": "b2c0b05b055289b74d7e7d33ce9f9f135adf6164d118ab449a5fc05551761e76",
+        "units": [
+          "9"
+        ]
+      },
+      {
+        "path": "shiva-gita/10.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=173681",
+        "sha256": "89bbe767cd3a7258e0f0c4d2aaa29e2b2ba6ec9e575c270977484dc13c33b46a",
+        "units": [
+          "10"
+        ]
+      },
+      {
+        "path": "shiva-gita/11.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=172793",
+        "sha256": "f9b4a5cdd01242e1ce201c68d3c913ecf01bd6ecc2e10453adbcb36c95e2720a",
+        "units": [
+          "11"
+        ]
+      },
+      {
+        "path": "shiva-gita/12.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=173683",
+        "sha256": "d790f6a808d499cf82fcb90e438b052bc9681204978e6aa0c78a718010fd8ade",
+        "units": [
+          "12"
+        ]
+      },
+      {
+        "path": "shiva-gita/13.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=173685",
+        "sha256": "3746b0f873907f9fd0c8dbe94df0201a65da319a42f3b43091ffa1d565345042",
+        "units": [
+          "13"
+        ]
+      },
+      {
+        "path": "shiva-gita/14.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=168901",
+        "sha256": "22a3202282af3e4e6d6b8fd9c0e3962701bc640c5c83e1b8557a56b4ab437a64",
+        "units": [
+          "14"
+        ]
+      },
+      {
+        "path": "shiva-gita/15.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=173687",
+        "sha256": "fd21aba0247192d47f1551cdf096bf35dd0ba68411313c910e3b8a45c303db30",
+        "units": [
+          "15"
+        ]
+      },
+      {
+        "path": "shiva-gita/16.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=173688",
+        "sha256": "f7ae5676bb8135e3d6742f7baff0683b4a60b6677744421cb110416920b785cb",
+        "units": [
+          "16"
+        ]
+      }
+    ]
+  },
+  "ganesha-purana": {
+    "title": "Ganesha Purana",
+    "language": "sa",
+    "credit": "Sanskrit Wikisource contributors",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "edition": "Sanskrit Wikisource chapter and chapter-range revisions. Verse blocks with headings and colophons.",
+    "coverage": "Upāsanākhaṇḍa 1–92 and Krīḍākhaṇḍa 1–155, including the Ganesha Gita at 2.138–148",
+    "expected_units": [
+      "1.1",
+      "1.2",
+      "1.3",
+      "1.4",
+      "1.5",
+      "1.6",
+      "1.7",
+      "1.8",
+      "1.9",
+      "1.10",
+      "1.11",
+      "1.12",
+      "1.13",
+      "1.14",
+      "1.15",
+      "1.16",
+      "1.17",
+      "1.18",
+      "1.19",
+      "1.20",
+      "1.21",
+      "1.22",
+      "1.23",
+      "1.24",
+      "1.25",
+      "1.26",
+      "1.27",
+      "1.28",
+      "1.29",
+      "1.30",
+      "1.31",
+      "1.32",
+      "1.33",
+      "1.34",
+      "1.35",
+      "1.36",
+      "1.37",
+      "1.38",
+      "1.39",
+      "1.40",
+      "1.41",
+      "1.42",
+      "1.43",
+      "1.44",
+      "1.45",
+      "1.46",
+      "1.47",
+      "1.48",
+      "1.49",
+      "1.50",
+      "1.51",
+      "1.52",
+      "1.53",
+      "1.54",
+      "1.55",
+      "1.56",
+      "1.57",
+      "1.58",
+      "1.59",
+      "1.60",
+      "1.61",
+      "1.62",
+      "1.63",
+      "1.64",
+      "1.65",
+      "1.66",
+      "1.67",
+      "1.68",
+      "1.69",
+      "1.70",
+      "1.71",
+      "1.72",
+      "1.73",
+      "1.74",
+      "1.75",
+      "1.76",
+      "1.77",
+      "1.78",
+      "1.79",
+      "1.80",
+      "1.81",
+      "1.82",
+      "1.83",
+      "1.84",
+      "1.85",
+      "1.86",
+      "1.87",
+      "1.88",
+      "1.89",
+      "1.90",
+      "1.91",
+      "1.92",
+      "2.1",
+      "2.2",
+      "2.3",
+      "2.4",
+      "2.5",
+      "2.6",
+      "2.7",
+      "2.8",
+      "2.9",
+      "2.10",
+      "2.11",
+      "2.12",
+      "2.13",
+      "2.14",
+      "2.15",
+      "2.16",
+      "2.17",
+      "2.18",
+      "2.19",
+      "2.20",
+      "2.21",
+      "2.22",
+      "2.23",
+      "2.24",
+      "2.25",
+      "2.26",
+      "2.27",
+      "2.28",
+      "2.29",
+      "2.30",
+      "2.31",
+      "2.32",
+      "2.33",
+      "2.34",
+      "2.35",
+      "2.36",
+      "2.37",
+      "2.38",
+      "2.39",
+      "2.40",
+      "2.41",
+      "2.42",
+      "2.43",
+      "2.44",
+      "2.45",
+      "2.46",
+      "2.47",
+      "2.48",
+      "2.49",
+      "2.50",
+      "2.51",
+      "2.52",
+      "2.53",
+      "2.54",
+      "2.55",
+      "2.56",
+      "2.57",
+      "2.58",
+      "2.59",
+      "2.60",
+      "2.61",
+      "2.62",
+      "2.63",
+      "2.64",
+      "2.65",
+      "2.66",
+      "2.67",
+      "2.68",
+      "2.69",
+      "2.70",
+      "2.71",
+      "2.72",
+      "2.73",
+      "2.74",
+      "2.75",
+      "2.76",
+      "2.77",
+      "2.78",
+      "2.79",
+      "2.80",
+      "2.81",
+      "2.82",
+      "2.83",
+      "2.84",
+      "2.85",
+      "2.86",
+      "2.87",
+      "2.88",
+      "2.89",
+      "2.90",
+      "2.91",
+      "2.92",
+      "2.93",
+      "2.94",
+      "2.95",
+      "2.96",
+      "2.97",
+      "2.98",
+      "2.99",
+      "2.100",
+      "2.101",
+      "2.102",
+      "2.103",
+      "2.104",
+      "2.105",
+      "2.106",
+      "2.107",
+      "2.108",
+      "2.109",
+      "2.110",
+      "2.111",
+      "2.112",
+      "2.113",
+      "2.114",
+      "2.115",
+      "2.116",
+      "2.117",
+      "2.118",
+      "2.119",
+      "2.120",
+      "2.121",
+      "2.122",
+      "2.123",
+      "2.124",
+      "2.125",
+      "2.126",
+      "2.127",
+      "2.128",
+      "2.129",
+      "2.130",
+      "2.131",
+      "2.132",
+      "2.133",
+      "2.134",
+      "2.135",
+      "2.136",
+      "2.137",
+      "2.138",
+      "2.139",
+      "2.140",
+      "2.141",
+      "2.142",
+      "2.143",
+      "2.144",
+      "2.145",
+      "2.146",
+      "2.147",
+      "2.148",
+      "2.149",
+      "2.150",
+      "2.151",
+      "2.152",
+      "2.153",
+      "2.154",
+      "2.155"
+    ],
+    "files": [
+      {
+        "path": "ganesha-purana/1.001-001.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=315651",
+        "sha256": "fab73efccb3b549508e513768b17b8ac5822f1aecd71019f13bb1fbe8b2eb023",
+        "units": [
+          "1.1"
+        ]
+      },
+      {
+        "path": "ganesha-purana/1.002-002.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=315637",
+        "sha256": "716b1892057dacce2c58aa23c51c4b7be92de51fc763577ece7e62ca5bde1ded",
+        "units": [
+          "1.2"
+        ]
+      },
+      {
+        "path": "ganesha-purana/1.003-003.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=315640",
+        "sha256": "008d9303d88b89af7f0eb3307d429e740d22b13769ba4d01d6c984d805df8b28",
+        "units": [
+          "1.3"
+        ]
+      },
+      {
+        "path": "ganesha-purana/1.004-004.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=315642",
+        "sha256": "0aa136a474ed1147b55dc285b1e83e6974479c79269eecb0c1572e935b8de9b0",
+        "units": [
+          "1.4"
+        ]
+      },
+      {
+        "path": "ganesha-purana/1.005-005.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=315643",
+        "sha256": "883bbd7781d2d703e0ce2220a5d63ba57eab2441f28cd03fc580888323f6a38f",
+        "units": [
+          "1.5"
+        ]
+      },
+      {
+        "path": "ganesha-purana/1.006-006.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=315644",
+        "sha256": "c132809a3e94300bb0cd1e6a88570191b02a61c53ec51821878d447c75806345",
+        "units": [
+          "1.6"
+        ]
+      },
+      {
+        "path": "ganesha-purana/1.007-007.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=330364",
+        "sha256": "6d2c01542a90775d8b6db16de4a54cd15c3b916cbbc7a474c9acaed68f72594a",
+        "units": [
+          "1.7"
+        ]
+      },
+      {
+        "path": "ganesha-purana/1.008-008.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=330365",
+        "sha256": "8d3a1f8499cb7110205ab491b4ee04ac87555fba31764ee530c36669701a4577",
+        "units": [
+          "1.8"
+        ]
+      },
+      {
+        "path": "ganesha-purana/1.009-009.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=315649",
+        "sha256": "100d235b2420a236145ddee964ea2fa84677c4cec1896793292fec37e4a71f9d",
+        "units": [
+          "1.9"
+        ]
+      },
+      {
+        "path": "ganesha-purana/1.010-010.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=315650",
+        "sha256": "6c3ea2be4a49f09dde711ddd477d0a96341393c818b46c282bed0bf0f4f0ea3b",
+        "units": [
+          "1.10"
+        ]
+      },
+      {
+        "path": "ganesha-purana/1.011-011.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=315886",
+        "sha256": "da0be1c85e4cd80656bf89dd3bf1e97a2170b8eee6a7d57567be85757485284c",
+        "units": [
+          "1.11"
+        ]
+      },
+      {
+        "path": "ganesha-purana/1.012-012.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=315888",
+        "sha256": "8383fc4b7975cfd67cf28e20e82a4d429e693c947953e8f972992605b8cd31a5",
+        "units": [
+          "1.12"
+        ]
+      },
+      {
+        "path": "ganesha-purana/1.013-013.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=315889",
+        "sha256": "b565b502be2080c4386b6218a66ebd1532b113387832651c1182bd5802aa78db",
+        "units": [
+          "1.13"
+        ]
+      },
+      {
+        "path": "ganesha-purana/1.014-014.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=315891",
+        "sha256": "546c24f2f826fcbb7f3f84a6cf2111f0d331e992ea448f6ab5ac692b8797419a",
+        "units": [
+          "1.14"
+        ]
+      },
+      {
+        "path": "ganesha-purana/1.015-015.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=315893",
+        "sha256": "d91521c534a0e5c2ab6127203acc20daba0c250a81723cf413f7eda2d401c099",
+        "units": [
+          "1.15"
+        ]
+      },
+      {
+        "path": "ganesha-purana/1.016-020.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=314730",
+        "sha256": "90cf3e5796ac8561b5a9ac162b1532887f20c3e7b24d23de203e4c1ea0db1d9b",
+        "units": [
+          "1.16",
+          "1.17",
+          "1.18",
+          "1.19",
+          "1.20"
+        ]
+      },
+      {
+        "path": "ganesha-purana/1.021-025.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=315045",
+        "sha256": "5b79dc221e5b43b3493476bd45971e1d14f6726d19771c297be721f72557bb43",
+        "units": [
+          "1.21",
+          "1.22",
+          "1.23",
+          "1.24",
+          "1.25"
+        ]
+      },
+      {
+        "path": "ganesha-purana/1.026-030.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=401550",
+        "sha256": "ed03a506b89144e55da2fde8e1f06872eea5faf49ffbb7e4bc4e400375c8827f",
+        "units": [
+          "1.26",
+          "1.27",
+          "1.28",
+          "1.29",
+          "1.30"
+        ]
+      },
+      {
+        "path": "ganesha-purana/1.031-035.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=401554",
+        "sha256": "deac6f518d917727e3f9a4af9347584e703fbccb46a973d982af090a1412828b",
+        "units": [
+          "1.31",
+          "1.32",
+          "1.33",
+          "1.34",
+          "1.35"
+        ]
+      },
+      {
+        "path": "ganesha-purana/1.036-040.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=315203",
+        "sha256": "1f2fcec41f885c718865380d6c32604387f092e0c5843ce727b8d373238af2f9",
+        "units": [
+          "1.36",
+          "1.37",
+          "1.38",
+          "1.39",
+          "1.40"
+        ]
+      },
+      {
+        "path": "ganesha-purana/1.041-045.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=315206",
+        "sha256": "653d508901302281c4ec35b3b29106e1506f0e43070a23b431d8a82e8da26270",
+        "units": [
+          "1.41",
+          "1.42",
+          "1.43",
+          "1.44",
+          "1.45"
+        ]
+      },
+      {
+        "path": "ganesha-purana/1.046-050.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=315376",
+        "sha256": "26ae5ccf4e388e496c91be7209426b644f068c40e73f6a9abddb5db3c0829714",
+        "units": [
+          "1.46",
+          "1.47",
+          "1.48",
+          "1.49",
+          "1.50"
+        ]
+      },
+      {
+        "path": "ganesha-purana/1.051-055.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=315542",
+        "sha256": "55bdc41b676adfcaf4136624d0d07d36eddcb10569efe49b88b52d7f2ba0fc6a",
+        "units": [
+          "1.51",
+          "1.52",
+          "1.53",
+          "1.54",
+          "1.55"
+        ]
+      },
+      {
+        "path": "ganesha-purana/1.056-060.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=315600",
+        "sha256": "3435cd4bdaa16a1d62b393ef1283dea1af6e28bacf1f8c02bef41b52ba067661",
+        "units": [
+          "1.56",
+          "1.57",
+          "1.58",
+          "1.59",
+          "1.60"
+        ]
+      },
+      {
+        "path": "ganesha-purana/1.061-065.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=315882",
+        "sha256": "ab34ab82d5be77d19724c47d1336f90c033ca4bc5f5201c55d29c385138e4a09",
+        "units": [
+          "1.61",
+          "1.62",
+          "1.63",
+          "1.64",
+          "1.65"
+        ]
+      },
+      {
+        "path": "ganesha-purana/1.066-070.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=353505",
+        "sha256": "592b8d046ca68e4eb4e6fc62ce2237fa256a3c34949778672395d5523cd9236f",
+        "units": [
+          "1.66",
+          "1.67",
+          "1.68",
+          "1.69",
+          "1.70"
+        ]
+      },
+      {
+        "path": "ganesha-purana/1.071-075.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=316645",
+        "sha256": "2095cfc8ad7e3e7fe5a0ca6a6190e93febe6dd60f1d86b957635ca54f8722bfe",
+        "units": [
+          "1.71",
+          "1.72",
+          "1.73",
+          "1.74",
+          "1.75"
+        ]
+      },
+      {
+        "path": "ganesha-purana/1.076-080.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=316298",
+        "sha256": "33c48a0ca1b62f4f5526ebaa86e0f669e3dd046c24182f72e5883ab06af2f0ed",
+        "units": [
+          "1.76",
+          "1.77",
+          "1.78",
+          "1.79",
+          "1.80"
+        ]
+      },
+      {
+        "path": "ganesha-purana/1.081-085.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=316575",
+        "sha256": "12b6f96234f2c1e45ac67a45b9d3fe2642a060dbb7630ffb79aec51c1b546adb",
+        "units": [
+          "1.81",
+          "1.82",
+          "1.83",
+          "1.84",
+          "1.85"
+        ]
+      },
+      {
+        "path": "ganesha-purana/1.086-090.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=316777",
+        "sha256": "e96b8d44869a0041cfb34414774e33397a76876a9341f2f5604748c48b79c8b9",
+        "units": [
+          "1.86",
+          "1.87",
+          "1.88",
+          "1.89",
+          "1.90"
+        ]
+      },
+      {
+        "path": "ganesha-purana/1.091-092.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=404167",
+        "sha256": "1ff39b3df6ac50b00145e2f41ee4242f90de17bc54d529d62eacec3d6be017c0",
+        "units": [
+          "1.91",
+          "1.92"
+        ]
+      },
+      {
+        "path": "ganesha-purana/2.001-005.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=312179",
+        "sha256": "aba95f9cfc4e2fa50e52308b89f8c4cc4ceccf27e5ee51a5439fe7c912f500d0",
+        "units": [
+          "2.1",
+          "2.2",
+          "2.3",
+          "2.4",
+          "2.5"
+        ]
+      },
+      {
+        "path": "ganesha-purana/2.006-010.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=330254",
+        "sha256": "95122c73b3f8153abc2f3cc057609f9ecf066000d9fcf2b2c9fbc3d1bc0333de",
+        "units": [
+          "2.6",
+          "2.7",
+          "2.8",
+          "2.9",
+          "2.10"
+        ]
+      },
+      {
+        "path": "ganesha-purana/2.011-015.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=338237",
+        "sha256": "84ac5b2c7257f0078836f4042178219ac341ee8b6838119b9442129fee62db58",
+        "units": [
+          "2.11",
+          "2.12",
+          "2.13",
+          "2.14",
+          "2.15"
+        ]
+      },
+      {
+        "path": "ganesha-purana/2.016-020.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=400917",
+        "sha256": "9ea84a6ef18f295a7c53c287f9f4b63e2a730baab6bb4bd7d554f980731212d3",
+        "units": [
+          "2.16",
+          "2.17",
+          "2.18",
+          "2.19",
+          "2.20"
+        ]
+      },
+      {
+        "path": "ganesha-purana/2.021-025.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=333350",
+        "sha256": "c13fadbdeff60c235a638bbdf5490cf38d2d0f4d407b09cc00f6df8b1957441f",
+        "units": [
+          "2.21",
+          "2.22",
+          "2.23",
+          "2.24",
+          "2.25"
+        ]
+      },
+      {
+        "path": "ganesha-purana/2.026-030.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=312519",
+        "sha256": "7f7171eface3ba2f505f7576178ed56f7d81268368bc9e4f6ccbe5a6a9f9b7a7",
+        "units": [
+          "2.26",
+          "2.27",
+          "2.28",
+          "2.29",
+          "2.30"
+        ]
+      },
+      {
+        "path": "ganesha-purana/2.031-035.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=368417",
+        "sha256": "8edd581461637583d2e1b3c87048ce24adc2e5183e3a1dc57dc2772de3a131e2",
+        "units": [
+          "2.31",
+          "2.32",
+          "2.33",
+          "2.34",
+          "2.35"
+        ]
+      },
+      {
+        "path": "ganesha-purana/2.036-040.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=312763",
+        "sha256": "41bb74add394c1620ab6ce115d1c254fc7534e17cc429759bce630067b8594f1",
+        "units": [
+          "2.36",
+          "2.37",
+          "2.38",
+          "2.39",
+          "2.40"
+        ]
+      },
+      {
+        "path": "ganesha-purana/2.041-045.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=312811",
+        "sha256": "67152de9073097937ef168d30a74fe97c7b8215d89405c724ffb53672d570eb4",
+        "units": [
+          "2.41",
+          "2.42",
+          "2.43",
+          "2.44",
+          "2.45"
+        ]
+      },
+      {
+        "path": "ganesha-purana/2.046-050.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=312879",
+        "sha256": "98fd63f14a74c8f04e34b036d603f7a053acd664c850fa4cdef0e37fa5370ef4",
+        "units": [
+          "2.46",
+          "2.47",
+          "2.48",
+          "2.49",
+          "2.50"
+        ]
+      },
+      {
+        "path": "ganesha-purana/2.051-055.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=313008",
+        "sha256": "f38ab274b910b920a6dd92b73d0b866a3886d6daa2cd2fb641f5fa6d48ecc847",
+        "units": [
+          "2.51",
+          "2.52",
+          "2.53",
+          "2.54",
+          "2.55"
+        ]
+      },
+      {
+        "path": "ganesha-purana/2.056-060.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=333973",
+        "sha256": "594744571640f57ca622ee5b3cd8a0ae69537ce3cbb14f67be7dda3629d533ac",
+        "units": [
+          "2.56",
+          "2.57",
+          "2.58",
+          "2.59",
+          "2.60"
+        ]
+      },
+      {
+        "path": "ganesha-purana/2.061-065.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=401595",
+        "sha256": "eee19898381837f509dd01be3210d59d5b287892d4d1c83c9d745618ae5d8008",
+        "units": [
+          "2.61",
+          "2.62",
+          "2.63",
+          "2.64",
+          "2.65"
+        ]
+      },
+      {
+        "path": "ganesha-purana/2.066-070.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=312603",
+        "sha256": "06725a3b400e45ca147d0bf0e389098087a15533062eb4d040c034d90e7daf50",
+        "units": [
+          "2.66",
+          "2.67",
+          "2.68",
+          "2.69",
+          "2.70"
+        ]
+      },
+      {
+        "path": "ganesha-purana/2.071-075.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=315187",
+        "sha256": "dc61a42f36c861be8cf1a6123674f356e6b450209c7c8ba71fb17a041181fbd2",
+        "units": [
+          "2.71",
+          "2.72",
+          "2.73",
+          "2.74",
+          "2.75"
+        ]
+      },
+      {
+        "path": "ganesha-purana/2.076-080.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=363172",
+        "sha256": "cdf485921835eb87082cbe0af71dfc399bb7c6af3a6a9a7f98ece8fd9f74c18e",
+        "units": [
+          "2.76",
+          "2.77",
+          "2.78",
+          "2.79",
+          "2.80"
+        ]
+      },
+      {
+        "path": "ganesha-purana/2.081-085.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=313316",
+        "sha256": "3853b064571291c67c6b014d0549616203bd6ae8e8aff9f10e16cd4e774d9116",
+        "units": [
+          "2.81",
+          "2.82",
+          "2.83",
+          "2.84",
+          "2.85"
+        ]
+      },
+      {
+        "path": "ganesha-purana/2.086-090.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=313371",
+        "sha256": "2efe963780d4604bcc1f5d327e7d4bf707f16e34d0470ee61120bbb417292165",
+        "units": [
+          "2.86",
+          "2.87",
+          "2.88",
+          "2.89",
+          "2.90"
+        ]
+      },
+      {
+        "path": "ganesha-purana/2.091-095.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=313517",
+        "sha256": "6e2351b96baf8f49a61acda99a0090cd642cefe8f9949bb6dc7c38759f666c5a",
+        "units": [
+          "2.91",
+          "2.92",
+          "2.93",
+          "2.94",
+          "2.95"
+        ]
+      },
+      {
+        "path": "ganesha-purana/2.096-100.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=313606",
+        "sha256": "30afea61518cd8d0bb2824d9a534eb6e88434c429b127e71563610be91ed7565",
+        "units": [
+          "2.96",
+          "2.97",
+          "2.98",
+          "2.99",
+          "2.100"
+        ]
+      },
+      {
+        "path": "ganesha-purana/2.101-105.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=313637",
+        "sha256": "241b58554b912a5b3ab172136e024132cb4d9ef002ea8a24592fb0bd68729cec",
+        "units": [
+          "2.101",
+          "2.102",
+          "2.103",
+          "2.104",
+          "2.105"
+        ]
+      },
+      {
+        "path": "ganesha-purana/2.106-110.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=364825",
+        "sha256": "80701dcdc2986e2b70a0699f476a807291fa4bd58c84bdec2450a25c75d66db8",
+        "units": [
+          "2.106",
+          "2.107",
+          "2.108",
+          "2.109",
+          "2.110"
+        ]
+      },
+      {
+        "path": "ganesha-purana/2.111-115.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=315188",
+        "sha256": "90f6a19b21a38badc57f27a088887fb26a59d8e4871209dcff2c6da199d8ac52",
+        "units": [
+          "2.111",
+          "2.112",
+          "2.113",
+          "2.114",
+          "2.115"
+        ]
+      },
+      {
+        "path": "ganesha-purana/2.116-120.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=313879",
+        "sha256": "1460b2009bca0eafe1fd4209c1df52811299b19770633f198864f7527b5e9453",
+        "units": [
+          "2.116",
+          "2.117",
+          "2.118",
+          "2.119",
+          "2.120"
+        ]
+      },
+      {
+        "path": "ganesha-purana/2.121-125.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=369976",
+        "sha256": "8892da8400fc5e258127db8cc9c3545e52d372fb8eb36b1914bf1dd46259e0e0",
+        "units": [
+          "2.121",
+          "2.122",
+          "2.123",
+          "2.124",
+          "2.125"
+        ]
+      },
+      {
+        "path": "ganesha-purana/2.126-130.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=369977",
+        "sha256": "70e4edfd6b7d1eceb2cacc6a5595d81afce09a5d03d704a6ea453016dca159e2",
+        "units": [
+          "2.126",
+          "2.127",
+          "2.128",
+          "2.129",
+          "2.130"
+        ]
+      },
+      {
+        "path": "ganesha-purana/2.131-135.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=314249",
+        "sha256": "81b706cc66831c9ce2d5083b76c810607b9be00cce5112399be18bc668a6732e",
+        "units": [
+          "2.131",
+          "2.132",
+          "2.133",
+          "2.134",
+          "2.135"
+        ]
+      },
+      {
+        "path": "ganesha-purana/2.136-140.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=314350",
+        "sha256": "ea3565e989fa9db92bf97961a24ed83c8160aac2641a284cf58ba7ca650f3b82",
+        "units": [
+          "2.136",
+          "2.137",
+          "2.138",
+          "2.139",
+          "2.140"
+        ]
+      },
+      {
+        "path": "ganesha-purana/2.141-145.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=314387",
+        "sha256": "064b830c4a1c60dc2ab9fd29053dc6965cfef1cf523553fa6b240304ffaa17a6",
+        "units": [
+          "2.141",
+          "2.142",
+          "2.143",
+          "2.144",
+          "2.145"
+        ]
+      },
+      {
+        "path": "ganesha-purana/2.146-150.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=314497",
+        "sha256": "5e0f69118e4b074074cad29f8cd32bccabfb320b32e22652e0b5e98b81f6719e",
+        "units": [
+          "2.146",
+          "2.147",
+          "2.148",
+          "2.149",
+          "2.150"
+        ]
+      },
+      {
+        "path": "ganesha-purana/2.151-155.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=314522",
+        "sha256": "e91f16eb99660e756c31ad9f734b0a0ef0bb2da57a6fcf3696a4d6a961e03c7e",
+        "units": [
+          "2.151",
+          "2.152",
+          "2.153",
+          "2.154",
+          "2.155"
+        ]
+      }
+    ]
+  },
+  "devi-mahatmya": {
+    "title": "Devi Mahatmya",
+    "language": "sa",
+    "credit": "Sanskrit Wikisource contributors",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "edition": "Sanskrit Wikisource Markandeya Purana chapter-range revisions. Some chapters also carry alternate numbering.",
+    "coverage": "13 chapters, Markandeya Purana 81–93",
+    "expected_units": [
+      "81",
+      "82",
+      "83",
+      "84",
+      "85",
+      "86",
+      "87",
+      "88",
+      "89",
+      "90",
+      "91",
+      "92",
+      "93"
+    ],
+    "files": [
+      {
+        "path": "devi-mahatmya/81-85.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=410281",
+        "sha256": "ab94e0090caf03d5e5837cfc93836c3f4e731f2da0ee4ca7bf9820e958acff24",
+        "units": [
+          "81",
+          "82",
+          "83",
+          "84",
+          "85"
+        ]
+      },
+      {
+        "path": "devi-mahatmya/86-90.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=363171",
+        "sha256": "958da108dc104e2ff5d15f026ecd37030cd3e00bae80930728baf1a28b603ada",
+        "units": [
+          "86",
+          "87",
+          "88",
+          "89",
+          "90"
+        ]
+      },
+      {
+        "path": "devi-mahatmya/91-93.txt",
+        "upstream": "https://sa.wikisource.org/w/index.php?oldid=363170",
+        "sha256": "a89d40efddaed09d0fed697efd0550c11f0b0d9034230c9f67e8cc252d8c37a7",
+        "units": [
+          "91",
+          "92",
+          "93"
+        ]
+      }
+    ]
+  },
+  "shri-sai-satcharita": {
+    "title": "Shri Sai Satcharita",
+    "language": "mr",
+    "credit": "Govind Raghunath Dabholkar (Hemadpant); final chapter attributed to B. V. Dev by the Shirdi trust",
+    "edition": null,
+    "license": null,
+    "coverage": "Marathi work, chapters 1–53 and epilogue",
+    "expected_units": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21",
+      "22",
+      "23",
+      "24",
+      "25",
+      "26",
+      "27",
+      "28",
+      "29",
+      "30",
+      "31",
+      "32",
+      "33",
+      "34",
+      "35",
+      "36",
+      "37",
+      "38",
+      "39",
+      "40",
+      "41",
+      "42",
+      "43",
+      "44",
+      "45",
+      "46",
+      "47",
+      "48",
+      "49",
+      "50",
+      "51",
+      "52",
+      "53",
+      "epilogue"
+    ],
+    "files": [],
+    "upstream": "https://www.sai.org.in/en/sai-satcharitra/sai-satcharitra-marathi",
+    "blocker": "The modern digital edition includes later editorial matter. No complete Marathi copy with verified edition and redistribution provenance has been established."
+  }
+}

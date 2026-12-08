@@ -1,0 +1,11 @@
+{
+  "name": "devalok",
+  "version": "0.1.0",
+  "description": "Six source-grounded devotional conversation skills.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Devalok",
+    "shortDescription": "Converse with six scripture-inspired portrayals.",
+    "category": "Education"
+  }
+}

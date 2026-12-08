@@ -1,0 +1,99 @@
+import hashlib
+import json
+import os
+import re
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+PLUGIN = ROOT / "plugins/devalok"
+SOURCES = ROOT / "sources"
+
+SKILLS = {
+    "sri-krishna", "sri-ram", "lord-shiva", "shirdi-sai-baba", "lord-ganesha", "durga-mata"
+}
+
+
+class DevalokPackageTest(unittest.TestCase):
+    def test_marketplace_resolves_to_skills_only_package(self):
+        catalog = json.loads((ROOT / ".agents/plugins/marketplace.json").read_text())
+        plugin, = catalog["plugins"]
+        self.assertEqual((ROOT / plugin["source"]["path"]).resolve(), PLUGIN)
+        manifest = json.loads((PLUGIN / ".codex-plugin/plugin.json").read_text())
+        self.assertEqual(plugin["name"], manifest["name"])
+        self.assertEqual((PLUGIN / manifest["skills"]).resolve(), PLUGIN / "skills")
+        self.assertFalse((PLUGIN / ".mcp.json").exists())
+
+    def test_each_skill_can_read_an_offline_voice_guide(self):
+        entries = {path.parent.name: path for path in PLUGIN.glob("skills/*/SKILL.md")}
+        self.assertEqual(entries.keys(), SKILLS)
+        for name, skill in entries.items():
+            with self.subTest(name=name):
+                self.assertIn(f"name: {name}\n", skill.read_text())
+                self.assertIn("references/dialogue.md", skill.read_text())
+                self.assertTrue((skill.parent / "references/dialogue.md").is_file())
+
+
+class SourceTest(unittest.TestCase):
+    def setUp(self):
+        self.editions = json.loads((SOURCES / "editions.json").read_text())
+
+    def test_source_inventory_and_snapshot_integrity(self):
+        listed = set()
+        for work, edition in self.editions.items():
+            with self.subTest(work=work):
+                units = []
+                for entry in edition["files"]:
+                    path = SOURCES / entry["path"]
+                    self.assertEqual(path.parent, SOURCES / work)
+                    listed.add(path)
+                    units.extend(entry["units"])
+                    data = path.read_bytes()
+                    self.assertEqual(hashlib.sha256(data).hexdigest(), entry["sha256"])
+                    self.assertTrue(entry["upstream"].startswith("https://"))
+                    self.assertTrue(data.decode("utf-8").strip())
+                if units:
+                    self.assertCountEqual(units, edition["expected_units"])
+                    self.assertTrue(edition["license"].startswith("https://"))
+                    self.assertTrue(edition["credit"])
+                else:
+                    self.assertTrue(edition["blocker"])
+        self.assertEqual(listed, set(SOURCES.glob("*/*.txt")))
+
+    def test_indexed_quotes_match_archived_text(self):
+        files = {entry["path"]: entry for edition in self.editions.values() for entry in edition["files"]}
+        for name in SKILLS:
+            guide = (PLUGIN / "skills" / name / "references/dialogue.md").read_text()
+            passages = re.split(r"(?m)^### ", guide)[1:]
+            self.assertGreaterEqual(len(passages), 3, name)
+            for passage in passages:
+                with self.subTest(skill=name, topic=passage.splitlines()[0]):
+                    for field in ("Speaker", "Location", "Context"):
+                        self.assertIn(f"**{field}**", passage)
+                    lines = re.findall(r"(?m)^> (.+)$", passage)
+                    self.assertTrue(lines)
+                    archive = re.search(r"\*\*Archive file\*\* `([^`]+)`", passage)
+                    if archive:
+                        entry = files[archive[1]]
+                        self.assertIn("\n".join(lines), (SOURCES / archive[1]).read_text())
+                        self.assertIn(entry["upstream"], passage)
+                    else:
+                        self.assertEqual(name, "shirdi-sai-baba")
+                        self.assertIn("**Witness**", passage)
+                        if os.environ.get("DEVALOK_RELEASE") == "1":
+                            self.fail("Sai Baba quotation still relies on a witness outside the archive")
+
+    @unittest.skipUnless(os.environ.get("DEVALOK_RELEASE") == "1", "public release gate")
+    def test_public_release_has_all_required_archives(self):
+        expected = {
+            "bhagavad-gita", "bhagavata-purana-book-10", "valmiki-ramayana",
+            "shiva-gita", "shri-sai-satcharita", "ganesha-purana", "devi-mahatmya",
+        }
+        self.assertEqual(self.editions.keys(), expected)
+        for work, edition in self.editions.items():
+            with self.subTest(work=work):
+                self.assertTrue(edition["files"] and edition["license"], edition.get("blocker", work))
+
+
+if __name__ == "__main__":
+    unittest.main()

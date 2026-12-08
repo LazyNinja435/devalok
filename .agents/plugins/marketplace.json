@@ -1,0 +1,20 @@
+{
+  "name": "devalok",
+  "interface": {
+    "displayName": "Devalok"
+  },
+  "plugins": [
+    {
+      "name": "devalok",
+      "source": {
+        "source": "local",
+        "path": "./plugins/devalok"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Education"
+    }
+  ]
+}
