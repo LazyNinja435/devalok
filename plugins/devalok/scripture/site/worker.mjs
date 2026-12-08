@@ -1,0 +1,261 @@
+// The build prepends the corpus data and tool schemas from the Python server.
+const SITE_VERSION = "2026-07-28";
+const HTTP_VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26"];
+const serverInfo = { name: "devalok-scripture", version: "0.2.0" };
+const capabilities = { tools: {} };
+const combining = new Set(data.combining);
+const editions = new Map(data.texts.texts.map(edition => [edition.id, edition]));
+
+function key(text) {
+  let normalized = "";
+  let latin = false;
+  const folded = Array.from(text, char => data.folds[char] ?? char.toLowerCase()).join("");
+  for (const char of folded.normalize("NFD")) {
+    if (!combining.has(char)) {
+      latin = /\p{Script=Latin}/u.test(char);
+    } else if (latin) {
+      continue;
+    }
+    normalized += data.digits[char] ?? char;
+  }
+  return normalized.normalize("NFC").replace(/[\s\u001c-\u001f\u0085]+/gu, " ").trim();
+}
+
+function aliasKey(text) {
+  return key(text).replaceAll("-", " ");
+}
+
+class InputError extends Error {}
+
+function resolveWork(title) {
+  const alias = Object.hasOwn(data.aliases, aliasKey(title)) ? data.aliases[aliasKey(title)] : null;
+  if (!alias) throw new InputError("Unknown text: " + title + ". Use list_texts for edition identifiers.");
+  const work = { "ganesha-gita": "ganesha-purana", "markandeya-purana": "devi-mahatmya" }[alias] ?? alias;
+  return { work, alias };
+}
+
+async function readWork(work) {
+  const bytes = Uint8Array.from(atob(data.chunks[work]), char => char.charCodeAt(0));
+  const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+  return new Response(stream).json();
+}
+
+function describe(work, locator, row, script = "original") {
+  const edition = editions.get(work);
+  const [text, sourceId, , speaker = null] = row;
+  const [sourceUrl, archiveFile] = data.sources[sourceId];
+  const passage = {
+    work, title: edition.title, locator, language: edition.language, text,
+    source_url: sourceUrl, archive_file: archiveFile, attribution: data.credits[work],
+    license: edition.license, speaker, excerpt: archiveFile === null,
+  };
+  if (script === "te" && edition.language === "sa" && work !== "valmiki-ramayana") {
+    passage.transliteration = Array.from(text, char => data.translations[char] ?? char).join("");
+    passage.transliteration_script = "Telugu";
+  }
+  return passage;
+}
+
+async function getPassage({ citation, context = 0, script = "original" }) {
+  const match = /^(.+?) (\d+(?: *[.:] *\d+){1,2})(?: *[-–] *(\d+))?$/.exec(key(citation));
+  if (!match) {
+    throw new InputError("Give a title and a numbered citation, such as భగవద్గీత ౨.౪౭ or Ganesha Gita 1.16.");
+  }
+  const [, title, numbers, last] = match;
+  const { work, alias } = resolveWork(title);
+  const location = numbers.match(/\d+/g).map(value => BigInt(value));
+  if (alias === "ganesha-gita" && location.length === 2 && location[0] >= 1n && location[0] <= 11n) {
+    location.splice(0, 1, 2n, 137n + location[0]);
+  }
+  if (work === "devi-mahatmya" && alias !== "markandeya-purana" && location.length === 2
+      && location[0] >= 1n && location[0] <= 13n) {
+    location[0] += 80n;
+  }
+  const size = ["bhagavata-purana-book-10", "valmiki-ramayana", "ganesha-purana"].includes(work) ? 3 : 2;
+  if (location.length !== size || location.some(number => number < 1n)) {
+    throw new InputError("Use " + size + " positive citation numbers for " + work + ".");
+  }
+  const first = location.pop();
+  const end = last ? BigInt(last) : first;
+  if (end < first || end - first > 9n) {
+    throw new InputError("Request up to 10 consecutive verses in one chapter.");
+  }
+
+  const rows = await readWork(work);
+  const locator = number => [...location, number].join(".");
+  const missing = [];
+  let ambiguous = false;
+  for (let number = first; number <= end; number++) {
+    const row = rows[locator(number)];
+    if (!row) missing.push(Number(number));
+    if (row === null) ambiguous = true;
+  }
+  if (missing.length) {
+    const status = ambiguous ? "ambiguous_numbering" : editions.get(work).available ? "not_found" : "archive_pending";
+    return { status, missing_verses: missing, passages: [] };
+  }
+  const passages = [];
+  const start = first - BigInt(context);
+  for (let number = start < 1n ? 1n : start; number <= end + BigInt(context); number++) {
+    const ref = locator(number);
+    if (rows[ref]) passages.push(describe(work, ref, rows[ref], script));
+  }
+  return { status: "ok", passages };
+}
+
+function rank(left, right) {
+  if (left.weight !== right.weight) return right.weight - left.weight;
+  if (left.work !== right.work) return left.work < right.work ? -1 : 1;
+  const a = left.locator.split(".").map(Number);
+  const b = right.locator.split(".").map(Number);
+  for (let index = 0; index < a.length; index++) {
+    if (a[index] !== b[index]) return a[index] - b[index];
+  }
+  return 0;
+}
+
+async function searchPassages({ query, deity, work, limit = 5 }) {
+  const normalized = key(query);
+  const chosenWork = work ? resolveWork(work).work : null;
+  const deityKey = deity && aliasKey(deity);
+  const name = deityKey && Object.hasOwn(data.deityAliases, deityKey) ? data.deityAliases[deityKey] : null;
+  if (deity && !name) throw new InputError("Unknown deity: " + deity + ". Use a Devalok skill name.");
+  const scope = name ? data.scopes[name] : editions.keys();
+  const matches = [];
+  for (const id of scope) {
+    if (chosenWork && id !== chosenWork) continue;
+    const rows = await readWork(id);
+    for (const locator in rows) {
+      const row = rows[locator];
+      if (!row) continue;
+      const [, , searchable, , terms = []] = row;
+      let weight = 0;
+      for (const term of terms) {
+        if (normalized.includes(term)) weight += Array.from(term).length;
+      }
+      if (!weight && !searchable.includes(normalized)) continue;
+      const candidate = {
+        work: id, locator, row, weight: weight || 1, match: weight ? "curated_topic" : "original_keyword",
+      };
+      if (matches.length === limit && rank(candidate, matches.at(-1)) >= 0) continue;
+      matches.push(candidate);
+      matches.sort(rank);
+      if (matches.length > limit) matches.pop();
+    }
+  }
+  return {
+    status: matches.length ? "ok" : "not_found",
+    passages: matches.map(({ work, locator, row, match }) => ({ ...describe(work, locator, row), match })),
+  };
+}
+
+function validate(args, schema) {
+  if (!args || typeof args !== "object" || Array.isArray(args)) {
+    throw new InputError("Tool arguments must be an object.");
+  }
+  if (Object.keys(args).some(name => !Object.hasOwn(schema.properties, name))
+      || schema.required.some(name => !Object.hasOwn(args, name))) {
+    throw new InputError("Required or recognized tool fields are missing or incorrect.");
+  }
+  for (const [name, value] of Object.entries(args)) {
+    const field = schema.properties[name];
+    if (field.type === "integer") {
+      if (!Number.isInteger(value) || value < field.minimum || value > field.maximum) {
+        throw new InputError(name + " must be an integer within the documented range.");
+      }
+    } else if (typeof value !== "string" || !value.trim() || Array.from(value).length > field.maxLength) {
+      throw new InputError(name + " must be nonempty text within the documented length.");
+    }
+    if (field.enum && !field.enum.includes(value)) {
+      throw new InputError(name + " must be one of " + field.enum.join(", ") + ".");
+    }
+  }
+}
+
+const handlers = new Map([
+  ["list_texts", () => data.texts],
+  ["get_passage", getPassage],
+  ["search_passages", searchPassages],
+]);
+const json = (body, status = 200) => new Response(JSON.stringify(body), {
+  status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" },
+});
+
+async function mcp(request) {
+  let rpc;
+  const respond = (field, value, status) => json({ jsonrpc: "2.0", id: rpc?.id ?? null, [field]: value }, status);
+  const error = (code, message, status) => respond("error", { code, message }, status);
+  const reply = value => respond("result", value);
+  try {
+    rpc = await request.json();
+  } catch {
+    return error(-32700, "Invalid JSON.", 400);
+  }
+  if (!rpc || rpc.jsonrpc !== "2.0" || typeof rpc.method !== "string") {
+    return error(-32600, "Invalid JSON-RPC request.", 400);
+  }
+  if (rpc.method.startsWith("notifications/")) return new Response(null, { status: 202 });
+  const params = rpc.params === undefined ? {} : rpc.params;
+  if (!params || typeof params !== "object" || Array.isArray(params)) {
+    return error(-32602, "Expected named parameters.");
+  }
+  switch (rpc.method) {
+    case "server/discover":
+      return reply({ supportedVersions: [SITE_VERSION], capabilities, serverInfo });
+    case "initialize":
+      return reply({
+        protocolVersion: HTTP_VERSIONS.includes(params.protocolVersion) ? params.protocolVersion : HTTP_VERSIONS[0],
+        capabilities, serverInfo,
+      });
+    case "ping":
+      return reply({});
+    case "tools/list":
+      return reply({ tools: data.tools });
+    case "tools/call":
+      break;
+    default:
+      return error(-32601, "Method not found.");
+  }
+
+  if (!request.headers.get("oai-authenticated-user-id")) {
+    return reply({ isError: true, content: [{ type: "text", text: "Connect through the private Devalok Site plugin." }] });
+  }
+  const tool = data.tools.find(({ name }) => name === params.name);
+  if (!tool) return error(-32602, "Unknown tool.");
+  const args = params.arguments === undefined ? {} : params.arguments;
+  try {
+    validate(args, tool.inputSchema);
+    const result = await handlers.get(tool.name)(args);
+    return reply({ content: [{ type: "text", text: JSON.stringify(result) }], structuredContent: result });
+  } catch (cause) {
+    if (cause instanceof InputError) return reply({ isError: true, content: [{ type: "text", text: cause.message }] });
+    console.error(cause);
+    return error(-32603, "The scripture archive could not be read.");
+  }
+}
+
+const page = '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Devalok Scripture MCP</title><style>body{font:1.125rem/1.6 Georgia,serif;background:#faf6ed;color:#282419;margin:0}main{max-width:39rem;margin:12vh auto;padding:0 1.5rem}h1{line-height:1.15;font-size:clamp(2rem,7vw,3.6rem);color:#5a261a}code{font-size:.9em}a{color:#732d1c}</style><main><h1>Devalok Scripture MCP</h1><p>Look up numbered verses, search the archive, and see which editions and chapters are available.</p><p>Open <strong>Plugins → Personal → Created by you</strong> in ChatGPT or Codex and connect <strong>Devalok Scripture MCP</strong>.</p><p>Try asking for Bhagavad Gita 2.47 with a Telugu transliteration.</p><p>MCP endpoint <code>/mcp</code></p></main></html>';
+
+export default {
+  async fetch(request) {
+    const url = new URL(request.url);
+    if (url.pathname === "/mcp") {
+      if (request.method !== "POST") {
+        return new Response(null, { status: 405, headers: { allow: "POST" } });
+      }
+      const origin = request.headers.get("origin");
+      if (origin && origin !== url.origin) return json({ error: "Origin is not allowed." }, 403);
+      return mcp(request);
+    }
+    if (url.pathname === "/" && request.method === "GET") {
+      return new Response(page, {
+        headers: {
+          "content-type": "text/html; charset=utf-8",
+          "content-security-policy": "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'",
+          "x-content-type-options": "nosniff",
+        },
+      });
+    }
+    return new Response(null, { status: 404 });
+  },
+};

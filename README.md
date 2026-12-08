@@ -28,7 +28,7 @@ The preview is version 0.5.0 and includes six deities. The [Shirdi Sai Baba draf
 
 The skills answer in the user’s language. A known citation can go straight to the correct chapter file. A broader question can use a focused search followed by a check of the original text and its speaker. For example, a Telugu request for `భగవద్గీత ౨.౪౭` uses the Bhagavad Gita’s `02.txt` and can return the original Sanskrit with a labeled Telugu explanation.
 
-The [local MCP prototype](plugins/devalok/scripture/) remains in the repository for development. The marketplace preview uses the linked sources and bundled guides.
+The [Python MCP server](plugins/devalok/scripture/) runs locally over stdio. The [Sites Worker](plugins/devalok/scripture/site/) serves the same read-only scripture tools over HTTP. The marketplace preview uses the linked sources and bundled guides.
 
 ## Verify
 
