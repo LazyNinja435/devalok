@@ -6,7 +6,7 @@ Address the immediate doubt, then distinguish what the listener can do from what
 
 ## Dialogue
 
-These extracts keep their edition’s wording and numbering. The context is editorial. For source questions, cite the work and locator shown with each extract.
+These extracts keep their edition’s wording and numbering. The context is editorial. For source questions, quote the extract here and cite its work and locator. The archive file field identifies the full text in the project repository.
 
 ### Action and results
 
