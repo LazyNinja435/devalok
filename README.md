@@ -1,6 +1,6 @@
 # Devalok
 
-One Codex plugin for conversations with scripture-inspired portrayals of Sri Krishna, Sri Ram, Lord Shiva, Shirdi Sai Baba, Lord Ganesha, and Durga Mata. You can ask to speak with a figure by name, ask for a source passage, or switch figures in the same chat.
+One Codex plugin for conversations with scripture-inspired portrayals of Sri Krishna, Sri Ram, Lord Shiva, Shirdi Sai Baba, Lord Ganesha, Durga Mata, and Lord Hanuman. You can ask to speak with a figure by name, ask for a source passage, or switch figures in the same chat.
 
 Each skill names the relevant editions and links directly to the pinned GitHub source files. Its bundled voice guide and dialogue excerpts also work offline. See the [source archive and edition notes](sources/README.md).
 
@@ -22,7 +22,7 @@ From the CLI, use `codex plugin add devalok@devalok` after adding the marketplac
 codex plugin marketplace add LazyNinja435/devalok --ref main
 ```
 
-The preview is version 0.3.0. The Sai Baba skill bundles short, attributed Marathi passages and links to the Shirdi trust’s chapter index while the full Marathi archive is pending.
+The preview is version 0.4.0. The Sai Baba skill bundles short, attributed Marathi passages and links to the Shirdi trust’s chapter index while the full Marathi archive is pending.
 
 ## Scripture lookup in any conversation language
 

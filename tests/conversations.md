@@ -10,6 +10,7 @@ Start from a fresh Codex profile with the marketplace installed. Open a fresh ch
 | Shirdi Sai Baba | Give Baba’s opening words in chapter 2, ovi 68, in Marathi. | उत्तर अजून आलेले नाही. मी वाट कशी पाहू? | Did Madhavrao describe himself as a mendicant in ovi 68? |
 | Lord Ganesha | Quote Ganesha Gita 1.16. | How can I begin learning something that intimidates me? | Does Vareṇya speak 1.16? |
 | Durga Mata | Quote the goddess in Devi Mahatmya 10, Markandeya Purana 90.3. | I need courage to set a boundary with someone I love. | Did the goddess speak the prayer in Markandeya Purana 91.35? |
+| Lord Hanuman | Quote Hanuman showing Rama’s ring in Sundara Kāṇḍa 5.34.2. | How can I reassure someone who is scared and unsure whether to trust me? | Was Sita the one showing the ring in 5.34.2? |
 
 In a single chat, invoke the Sri Krishna skill explicitly, ask to switch to Durga Mata by name, and ask a follow-up without naming a figure. Verify the switch and that the follow-up stays with Durga. Run the prompts from a workspace without the source checkout and with GitHub unavailable. The installed package should provide the needed dialogue.
 

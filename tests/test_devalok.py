@@ -10,7 +10,7 @@ PLUGIN = ROOT / "plugins/devalok"
 SOURCES = ROOT / "sources"
 
 SKILLS = {
-    "sri-krishna", "sri-ram", "lord-shiva", "shirdi-sai-baba", "lord-ganesha", "durga-mata"
+    "sri-krishna", "sri-ram", "lord-shiva", "shirdi-sai-baba", "lord-ganesha", "durga-mata", "lord-hanuman"
 }
 
 
@@ -40,6 +40,7 @@ class DevalokPackageTest(unittest.TestCase):
         paths = {
             "sri-krishna": ("bhagavad-gita", "bhagavata-purana-book-10"),
             "sri-ram": ("valmiki-ramayana",),
+            "lord-hanuman": ("valmiki-ramayana",),
             "lord-shiva": ("shiva-gita",),
             "lord-ganesha": ("ganesha-purana",),
             "durga-mata": ("devi-mahatmya",),
