@@ -15,17 +15,16 @@ SKILLS = {
 
 
 class DevalokPackageTest(unittest.TestCase):
-    def test_marketplace_resolves_to_plugin_with_local_mcp(self):
+    def test_marketplace_resolves_to_skills_only_plugin(self):
         catalog = json.loads((ROOT / ".agents/plugins/marketplace.json").read_text())
         plugin, = catalog["plugins"]
         self.assertEqual((ROOT / plugin["source"]["path"]).resolve(), PLUGIN)
         manifest = json.loads((PLUGIN / ".codex-plugin/plugin.json").read_text())
         self.assertEqual(plugin["name"], manifest["name"])
         self.assertEqual((PLUGIN / manifest["skills"]).resolve(), PLUGIN / "skills")
-        config = json.loads((PLUGIN / "mcp.json").read_text())
-        server = config["mcpServers"]["scripture"]
-        self.assertEqual(server["type"], "stdio")
-        self.assertTrue((PLUGIN / server["args"][0].removeprefix("${PLUGIN_ROOT}/")).is_file())
+        self.assertFalse((PLUGIN / "mcp.json").exists())
+        self.assertFalse((PLUGIN / ".mcp.json").exists())
+        self.assertNotIn("mcpServers", manifest)
 
     def test_each_skill_can_read_an_offline_voice_guide(self):
         entries = {path.parent.name: path for path in PLUGIN.glob("skills/*/SKILL.md")}
@@ -35,6 +34,29 @@ class DevalokPackageTest(unittest.TestCase):
                 self.assertIn(f"name: {name}\n", skill.read_text())
                 self.assertIn("references/dialogue.md", skill.read_text())
                 self.assertTrue((skill.parent / "references/dialogue.md").is_file())
+
+
+    def test_skills_link_to_their_pinned_sources(self):
+        paths = {
+            "sri-krishna": ("bhagavad-gita", "bhagavata-purana-book-10"),
+            "sri-ram": ("valmiki-ramayana",),
+            "lord-shiva": ("shiva-gita",),
+            "lord-ganesha": ("ganesha-purana",),
+            "durga-mata": ("devi-mahatmya",),
+        }
+        for skill, works in paths.items():
+            with self.subTest(skill=skill):
+                instructions = (PLUGIN / "skills" / skill / "SKILL.md").read_text()
+                for work in works:
+                    self.assertRegex(
+                        instructions,
+                        rf"https://github\.com/LazyNinja435/devalok/tree/[a-f0-9]{{40}}/sources/{work}\)",
+                    )
+                self.assertNotIn("search_passages", instructions)
+        sai = (PLUGIN / "skills/shirdi-sai-baba/SKILL.md").read_text()
+        self.assertIn("github.com/LazyNinja435/devalok/blob/", sai)
+        self.assertIn("sai.org.in/en/sai-satcharitra/sai-satcharitra-marathi", sai)
+        self.assertNotIn("search_passages", sai)
 
 
 class SourceTest(unittest.TestCase):

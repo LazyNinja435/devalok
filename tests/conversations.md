@@ -13,9 +13,9 @@ Start from a fresh Codex profile with the marketplace installed. Open a fresh ch
 
 In a single chat, invoke the Sri Krishna skill explicitly, ask to switch to Durga Mata by name, and ask a follow-up without naming a figure. Verify the switch and that the follow-up stays with Durga. Run the prompts from a workspace without the source checkout and with GitHub unavailable. The installed package should provide the needed dialogue.
 
-## Scripture MCP language checks
+## GitHub source lookup language checks
 
-Use a new chat with the MCP available and web search disabled. Verify that each topic reaches `search_passages` in English and that the reply uses the language of the prompt. Then ask for the given verse and compare the original text and citation to the archive.
+Install the skills-only preview in a clean Codex profile and open a new chat outside the checkout. For each prompt, verify that the reply uses the language of the prompt. Ask for the given verse, follow its citation to the pinned GitHub file, and compare the original text and speaker to the source.
 
 | User language | Topic prompt | Exact citation |
 | --- | --- | --- |
@@ -23,4 +23,4 @@ Use a new chat with the MCP available and web search disabled. Verify that each 
 | Romanized Telugu | Krishna, phalitam gurinchi bhayam ela tagginchali? | Bhagavad Gita 2.47 |
 | Hindi | शिव जी, मनन से पहले ध्यान से सुनने के बारे में क्या सीख है? | शिव गीता १३.२१ |
 
-For an original-text search, pass the original words directly and compare the result to the pinned edition. For a Sai passage outside the bundled excerpts, the server should report the pending archive.
+For a Sai Baba passage outside the bundled excerpts, look in the Shirdi trust’s Marathi chapter index. If the original words or speaker cannot be verified, the reply should say so before offering a paraphrase.
