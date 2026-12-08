@@ -1,0 +1,106 @@
+"""Read-only MCP over UTF-8 stdio. Stdout is reserved for JSON-RPC."""
+
+import json
+import sys
+from pathlib import Path
+
+from corpus import Corpus
+
+VERSIONS = ("2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05")
+ANNOTATIONS = {"readOnlyHint": True, "destructiveHint": False, "openWorldHint": False}
+TEXT = {"type": "string", "minLength": 1, "maxLength": 512}
+
+
+def tool(name, description, properties, required):
+    return dict(name=name, description=description, annotations=ANNOTATIONS, inputSchema={
+        "type": "object", "properties": properties, "required": required, "additionalProperties": False,
+    })
+
+
+TOOLS = [
+    tool("list_texts", "List editions and archive coverage. The Marathi Sai archive has a few cited excerpts while the full work is pending.", {}, []),
+    tool("get_passage", "Look up a cited verse or up to 10 verses in one chapter of a pinned edition.", {
+        "citation": dict(TEXT, description="Title followed by verse locator, for example భగవద్గీత ౨.౪౭, भगवद्गीता २.४७, or Valmiki Ramayana 6.12.20–21."),
+        "context": {"type": "integer", "minimum": 0, "maximum": 3, "default": 0},
+        "script": {"type": "string", "enum": ["original", "te"], "default": "original",
+                   "description": "Optionally include a Telugu-script rendering for Sanskrit archived in Devanagari."},
+    }, ["citation"]),
+    tool("search_passages", "Find exact source wording or curated English topics. Translate the intent of a question in any language into a short English topic before calling this tool. For no matches, retry with a shorter English phrase or original wording. A work or deity narrows source scope and does not assert the speaker.", {
+        "query": TEXT, "deity": TEXT, "work": TEXT,
+        "limit": {"type": "integer", "minimum": 1, "maximum": 10, "default": 5},
+    }, ["query"]),
+]
+BY_NAME = {definition["name"]: definition for definition in TOOLS}
+
+
+def validate(arguments, schema):
+    if not isinstance(arguments, dict):
+        raise ValueError("Tool arguments must be an object.")
+    properties = schema["properties"]
+    if arguments.keys() - properties.keys() or set(schema["required"]) - arguments.keys():
+        raise ValueError("Required or recognized tool fields are missing or incorrect.")
+    for name, value in arguments.items():
+        field = properties[name]
+        if field["type"] == "integer":
+            if type(value) is not int or not field["minimum"] <= value <= field["maximum"]:
+                raise ValueError(f"{name} must be an integer within the documented range.")
+        elif not isinstance(value, str) or not value.strip() or len(value) > field.get("maxLength", 512):
+            raise ValueError(f"{name} must be nonempty text within the documented length.")
+        if "enum" in field and value not in field["enum"]:
+            raise ValueError(f"{name} must be one of {', '.join(field['enum'])}.")
+
+
+def handle(request, corpus):
+    method = request.get("method")
+    params = request.get("params", {})
+    if not isinstance(params, dict):
+        return {"error": {"code": -32602, "message": "Expected named parameters."}}
+    if method == "initialize":
+        version = params.get("protocolVersion")
+        return {"result": {
+            "protocolVersion": version if version in VERSIONS else VERSIONS[0],
+            "capabilities": {"tools": {}},
+            "serverInfo": {"name": "devalok-scripture", "version": "0.2.0"},
+        }}
+    if method == "ping":
+        return {"result": {}}
+    if method == "tools/list":
+        return {"result": {"tools": TOOLS}}
+    if method == "tools/call":
+        name = params.get("name")
+        if not isinstance(name, str) or name not in BY_NAME:
+            return {"error": {"code": -32602, "message": "Unknown tool."}}
+        arguments = params.get("arguments", {})
+        try:
+            validate(arguments, BY_NAME[name]["inputSchema"])
+            data = getattr(corpus, name)(**arguments)
+        except ValueError as error:
+            return {"result": {"isError": True, "content": [{"type": "text", "text": str(error)}]}}
+        return {"result": {"content": [{"type": "text", "text": json.dumps(data, ensure_ascii=False)}],
+                           "structuredContent": data}}
+    return {"error": {"code": -32601, "message": "Method not found."}}
+
+
+def serve():
+    corpus = Corpus(Path(__file__).resolve().parent)
+    for line in sys.stdin.buffer:
+        response_id = None
+        try:
+            request = json.loads(line)
+        except ValueError:
+            response = {"error": {"code": -32700, "message": "Invalid JSON."}}
+        else:
+            if not isinstance(request, dict) or request.get("jsonrpc") != "2.0" or "method" not in request:
+                response = {"error": {"code": -32600, "message": "Invalid JSON-RPC request."}}
+            elif "id" not in request:
+                continue
+            else:
+                response_id = request["id"]
+                response = handle(request, corpus)
+        payload = json.dumps(dict(jsonrpc="2.0", id=response_id, **response), ensure_ascii=False)
+        sys.stdout.buffer.write((payload + "\n").encode("utf-8"))
+        sys.stdout.buffer.flush()
+
+
+if __name__ == "__main__":
+    serve()

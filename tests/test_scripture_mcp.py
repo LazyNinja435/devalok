@@ -1,0 +1,93 @@
+import json
+import subprocess
+import sys
+import unittest
+from pathlib import Path
+from zipfile import ZipFile
+
+ROOT = Path(__file__).resolve().parents[1]
+PLUGIN = ROOT / "plugins/devalok"
+SERVER = PLUGIN / "scripture"
+
+
+class ScriptureMcpTest(unittest.TestCase):
+    def test_bundle_matches_the_archive(self):
+        editions = json.loads((ROOT / "sources/editions.json").read_text())
+        expected = {"editions.json"} | {
+            item["path"] for edition in editions.values() for item in edition["files"]
+        }
+        with ZipFile(SERVER / "corpus.zip") as bundle:
+            self.assertCountEqual(bundle.namelist(), expected)
+            for name in expected:
+                self.assertEqual(bundle.read(name), (ROOT / "sources" / name).read_bytes())
+
+    def test_stdio_tools(self):
+        calls = [
+            ("list_texts", {}),
+            ("get_passage", {"citation": "భగవద్గీత ౨.౪౭", "context": 1, "script": "te"}),
+            ("search_passages", {"query": "work without attachment to results", "deity": "కృష్ణుడు"}),
+            ("search_passages", {"query": "कर्मण्येवाधिकारस्ते", "work": "भगवद्गीता"}),
+            ("get_passage", {"citation": "Valmiki Ramayana 6.12.20"}),
+            ("get_passage", {"citation": "Bhagavata Purana 10.65.2"}),
+            ("get_passage", {"citation": "Shiva Gita 13.20"}),
+            ("get_passage", {"citation": "Ganesha Gita 1.16"}),
+            ("get_passage", {"citation": "Devi Mahatmya 10.3"}),
+            ("get_passage", {"citation": "Shri Sai Satcharita 2.68"}),
+            ("get_passage", {"citation": "Shri Sai Satcharita 40.1"}),
+            ("get_passage", {"citation": "Bhagavad Gita 2.1"}),
+            ("get_passage", {"citation": "Bhagavad Gita 2.998"}),
+            ("get_passage", {"citation": "भगवद गीता २.२"}),
+            ("get_passage", {"citation": "భాగవతం ౧౦.౭.౧"}),
+            ("get_passage", {"citation": "Bhagavad Gita 18.63"}),
+            ("get_passage", {"citation": "Ganesha Purana 1.35.1"}),
+        ]
+        messages = [
+            dict(jsonrpc="2.0", id=0, method="initialize", params={
+                "protocolVersion": "2025-11-25", "capabilities": {},
+                "clientInfo": {"name": "tests", "version": "1"},
+            }),
+            dict(jsonrpc="2.0", method="notifications/initialized"),
+            dict(jsonrpc="2.0", id=1, method="tools/list"),
+        ]
+        messages.extend(
+            dict(jsonrpc="2.0", id=i, method="tools/call", params={"name": name, "arguments": args})
+            for i, (name, args) in enumerate(calls, 2)
+        )
+        process = subprocess.run(
+            [sys.executable, str(SERVER / "server.py")], cwd="/",
+            input="".join(json.dumps(msg) + "\n" for msg in messages),
+            text=True, capture_output=True, check=True, timeout=20,
+        )
+        responses = {item["id"]: item["result"] for line in process.stdout.splitlines()
+                     if (item := json.loads(line))}
+        self.assertEqual(responses[0]["protocolVersion"], "2025-11-25")
+        self.assertEqual({tool["name"] for tool in responses[1]["tools"]},
+                         {"list_texts", "search_passages", "get_passage"})
+        results = [responses[i]["structuredContent"] for i in range(2, 2 + len(calls))]
+        self.assertEqual(len(results[0]["texts"]), 7)
+        self.assertEqual([p["locator"] for p in results[1]["passages"]], ["2.46", "2.47", "2.48"])
+        verse = results[1]["passages"][1]
+        self.assertIn("कर्मण्येवाधिकारस्ते", verse["text"])
+        self.assertIn("కర్మణ్యేవాధికారస్తే", verse["transliteration"])
+        self.assertEqual(verse["speaker"], "Krishna")
+        self.assertIn("oldid=408369", verse["source_url"])
+        for result in results[2:4]:
+            self.assertEqual(result["passages"][0]["locator"], "2.47")
+        for result, expected in zip(results[4:10], [
+            "sakṛd eva prapannāya", "परिष्वक्तश्चिरोत्कण्ठैर्गोपैर्गोपीभिरेव",
+            "सेवाभिः परितोष्यैनं", "ध्यायन्तः परमं ब्रह्म",
+            "एकैवाहं जगत्यत्र", "मी तों केवळ भिकारी",
+        ]):
+            self.assertIn(expected, result["passages"][0]["text"])
+        self.assertTrue(results[9]["passages"][0]["excerpt"])
+        self.assertEqual(results[10]["status"], "archive_pending")
+        self.assertIsNone(results[11]["passages"][0]["speaker"])
+        self.assertEqual(results[12]["status"], "not_found")
+        self.assertIn("कुतस्त्वा कश्मलमिदं", results[13]["passages"][0]["text"])
+        self.assertIn("येन येनावतारेण", results[14]["passages"][0]["text"])
+        self.assertTrue(results[15]["passages"][0]["text"].startswith("इति ते ज्ञानमाख्यातं"))
+        self.assertTrue(results[16]["passages"][0]["text"].startswith("देवर्षौ तु गते तस्मिन्"))
+
+
+if __name__ == "__main__":
+    unittest.main()

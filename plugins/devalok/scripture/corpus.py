@@ -1,0 +1,286 @@
+"""Edition-aware indexing and English topic search for the bundled corpus."""
+
+import json
+import re
+import unicodedata
+from collections import defaultdict
+from dataclasses import dataclass
+from pathlib import Path
+from zipfile import ZipFile
+
+WORKS = {
+    "bhagavad-gita": ("Bhagavad Gita", "Bhagavadgita", "Gita", "భగవద్గీత", "భగవద్గీతా", "భగవత్ గీత", "भगवद्गीता", "भगवद गीता", "भगवत गीता"),
+    "bhagavata-purana-book-10": ("Bhagavata Purana", "Bhagavatam", "Srimad Bhagavatam", "భాగవతం", "శ్రీమద్భాగవతం", "भागवतपुराण"),
+    "valmiki-ramayana": ("Valmiki Ramayana", "Ramayana", "వాల్మీకి రామాయణం", "రామాయణం", "रामायण"),
+    "shiva-gita": ("Shiva Gita", "Siva Gita", "శివగీత", "శివ గీత", "शिवगीता"),
+    "ganesha-purana": ("Ganesha Purana", "Ganesh Purana", "గణేశ పురాణం", "గణేశపురాణం", "गणेशपुराण"),
+    "ganesha-gita": ("Ganesha Gita", "Ganesh Gita", "గణేశ గీత", "గణేశగీత", "गणेशगीता"),
+    "devi-mahatmya": ("Devi Mahatmya", "Durga Saptashati", "దేవీ మాహాత్మ్యం", "దుర్గా సప్తశతి", "देवीमाहात्म्य"),
+    "markandeya-purana": ("Markandeya Purana", "మార్కండేయ పురాణం", "मार्कण्डेयपुराण"),
+    "shri-sai-satcharita": ("Shri Sai Satcharita", "Sai Satcharitra", "Sai Satcharita", "సాయి సచ్చరిత్ర", "శ్రీ సాయి సచ్చరిత్ర", "श्री साईसच्चरित"),
+}
+DEITIES = {
+    "sri-krishna": ("Krishna|Sri Krishna|కృష్ణుడు|కృష్ణా|శ్రీకృష్ణుడు|कृष्ण", ("bhagavad-gita", "bhagavata-purana-book-10")),
+    "sri-ram": ("Rama|Ram|Sri Ram|రాముడు|శ్రీరాముడు|राम", ("valmiki-ramayana",)),
+    "lord-shiva": ("Shiva|Lord Shiva|Mahadev|శివుడు|శివా|మహాదేవుడు|शिव", ("shiva-gita",)),
+    "lord-ganesha": ("Ganesha|Ganesh|Ganapati|గణేశుడు|వినాయకుడు|गणेश", ("ganesha-purana",)),
+    "durga-mata": ("Durga|Durga Mata|దుర్గాదేవి|దుర్గమ్మ|दुर्गा", ("devi-mahatmya",)),
+    "shirdi-sai-baba": ("Sai Baba|Shirdi Sai Baba|సాయిబాబా|షిర్డీ సాయి|साई बाबा", ("shri-sai-satcharita",)),
+}
+DIGITS = r"\d(?:\d| (?=\d))*"
+VERSE = re.compile(rf"(?:^|[\s।॥])({DIGITS})(?:\s*[.\-]\s*({DIGITS}))?(?:\s*[.]\s*({DIGITS}))?\s*[।॥]*$")
+COLOPHON = re.compile(r"^(?:\(\d+\)\s*)?(?:ॐ\s*तत्सदिति|इति.*(?:पुराण|ध्याय|घ्याय|संहितायां))")
+SPEAKER = re.compile(r"^[^।॥]{1,38}(?:उवाच|ोवाच|नुवाच|ऊचुः|ऊचु)[\s।॥:–-]*$")
+RAMAYANA_VERSE = re.compile(r"^\[(\d+\.\d+\.\d+)\]\n(.+?)(?=\n\n\[|\Z)", re.M | re.S)
+
+
+def key(text):
+    """Fold Latin accents and decimal digits while retaining Indic vowel marks."""
+    output = []
+    latin = False
+    for char in unicodedata.normalize("NFD", text.casefold()):
+        if not unicodedata.combining(char):
+            latin = "LATIN" in unicodedata.name(char, "")
+        elif latin:
+            continue
+        output.append(str(unicodedata.decimal(char)) if char.isdecimal() else char)
+    return " ".join(unicodedata.normalize("NFC", "".join(output)).split())
+
+
+def title_key(text):
+    return key(text).replace("-", " ")
+
+
+ALIASES = {title_key(alias): work for work, aliases in WORKS.items()
+           for alias in (work, *aliases)}
+DEITY_ALIASES = {title_key(alias): name for name, (aliases, _) in DEITIES.items()
+                 for alias in (name, *aliases.split("|"))}
+CITATION = re.compile(r"^(.+?)\s+(\d+(?:\s*[.:]\s*\d+){1,2})(?:\s*[-–]\s*(\d+))?$")
+
+
+def get_work(value):
+    name = ALIASES.get(title_key(value))
+    if name is None:
+        raise ValueError(f"Unknown text: {value}. Use list_texts for edition identifiers.")
+    return {"ganesha-gita": "ganesha-purana", "markandeya-purana": "devi-mahatmya"}.get(name, name)
+
+
+def parse_citation(value):
+    match = CITATION.fullmatch(key(value))
+    if not match:
+        raise ValueError("Give a title and a numbered citation, such as భగవద్గీత ౨.౪౭ or Ganesha Gita 1.16.")
+    title, numbers, last = match.groups()
+    work = get_work(title)
+    alias = ALIASES[title_key(title)]
+    location = tuple(int(n) for n in re.findall(r"\d+", numbers))
+    if alias == "ganesha-gita" and len(location) == 2 and 1 <= location[0] <= 11:
+        location = (2, 137 + location[0], location[1])
+    if work == "devi-mahatmya" and alias != "markandeya-purana" and len(location) == 2:
+        if 1 <= location[0] <= 13:
+            location = (80 + location[0], location[1])
+    size = 3 if work in ("bhagavata-purana-book-10", "valmiki-ramayana", "ganesha-purana") else 2
+    if len(location) != size or any(n < 1 for n in location):
+        raise ValueError(f"Use {size} positive citation numbers for {work}.")
+    end = int(last) if last else location[-1]
+    if not location[-1] <= end <= location[-1] + 9:
+        raise ValueError("Request up to 10 consecutive verses in one chapter.")
+    return work, location, end
+
+
+def ganesha_chapters(lines, units):
+    first, *rest = units
+    part, chapter = map(int, first.split("."))
+    starts = {chapter: 0}
+    for offset, line in enumerate(lines):
+        normalized = key(line)
+        if found := re.match(r"^अध्याय(?:ः)?(?:\s|प्रारंभ)*(\d+)", normalized):
+            starts[int(found[1])] = offset
+        elif COLOPHON.match(line) and ("ध्याय" in line or "घ्याय" in line):
+            # Cumulative Purana verse counts sometimes follow the chapter number in parentheses.
+            ending = re.sub(r"\s*\(\s*\d+\s*\)\s*$", "", normalized)
+            if numbers := re.findall(r"\d(?:[\d ]*\d)?", ending):
+                number = int(numbers[-1].replace(" ", ""))
+                starts.setdefault(number + 1, offset + 1)
+    chapters = [int(unit.split(".")[1]) for unit in (first, *rest)]
+    if first == "1.31":
+        # Chapter 34 ends in an unnumbered colophon in this edition.
+        starts[35] = next(i + 1 for i, line in enumerate(lines) if line.endswith("नाम चतुस्त्रिंशोऽध्यायः ।"))
+    offsets = [starts.get(number) for number in chapters]
+    if any(offset is None for offset in offsets) or offsets != sorted(set(offsets)):
+        raise ValueError(f"Unresolved chapter boundaries in Ganesha Purana {first} through {units[-1]}")
+    for index, number in enumerate(chapters):
+        end = offsets[index + 1] if index + 1 < len(offsets) else len(lines)
+        yield (part, number), lines[offsets[index]:end]
+
+
+def indic_verses(lines, work, prefix):
+    pending = []
+    for line in lines:
+        if not line:
+            continue
+        if (SPEAKER.match(line) or COLOPHON.match(line) or line.startswith(("अध्याय", "("))
+                or ("ध्याय" in line and line.startswith(("अथ", "इति", "ॐ")))
+                or re.match(r"^\d+\(\d+\)", key(line))):
+            pending.clear()
+            continue
+        marker = VERSE.search(line)
+        if not marker or (work in ("bhagavad-gita", "shiva-gita", "devi-mahatmya") and not line.endswith(("।", "॥"))):
+            pending.append(line)
+            continue
+        numbers = tuple(int(item.replace(" ", "")) for item in marker.groups() if item)
+        if work == "bhagavad-gita" and len(numbers) != 2:
+            pending.clear()
+            continue
+        if work == "devi-mahatmya":
+            if len(numbers) != 2 or not 81 <= numbers[0] <= 93:
+                pending.clear()
+                continue
+            locator = numbers
+        elif len(numbers) == 1:
+            locator = (*prefix, numbers[0])
+        elif numbers[:-1] == prefix or (len(numbers) == 2 and numbers[0] == prefix[-1]):
+            locator = (*prefix, numbers[-1])
+        else:
+            pending.clear()
+            continue
+        pending.append(line)
+        # Guard against returning prose or a string of unnumbered verses as one quotation.
+        if numbers[-1] > 0 and len(pending) <= 8 and marker.start() > 0:
+            yield locator, "\n".join(pending)
+        pending.clear()
+
+
+def read_verses(work, entry, text):
+    if work == "valmiki-ramayana":
+        for match in RAMAYANA_VERSE.finditer(text):
+            yield tuple(map(int, match[1].split("."))), match[2].rstrip()
+        return
+    lines = text.splitlines()
+    if work == "ganesha-purana":
+        for prefix, chapter in ganesha_chapters(lines, entry["units"]):
+            yield from indic_verses(chapter, work, prefix)
+    else:
+        chapter = int(entry["units"][0])
+        prefix = (10, chapter) if work == "bhagavata-purana-book-10" else (chapter,)
+        yield from indic_verses(lines, work, prefix)
+
+
+def devanagari_to_telugu(text):
+    # Sanskrit letters, vowel signs and digits shared by both Unicode blocks.
+    ranges = ((0x901, 0x914), (0x915, 0x939), (0x93D, 0x94D), (0x960, 0x963), (0x966, 0x96F))
+    table = {point: point + 0x300 for first, last in ranges for point in range(first, last + 1)
+             if unicodedata.name(chr(point + 0x300), "").startswith("TELUGU")
+             and point not in (0x93E, 0x93F, 0x940, 0x945, 0x946, 0x949, 0x94A, 0x94B)}
+    # Telugu long e and long o have a different block layout from Devanagari.
+    table.update({ord(a): ord(b) for a, b in zip("अआइईउऊऋऌएऐओऔािीृॄेैोौ", "అఆఇఈఉఊఋఌఏఐఓఔాిీృౄేైోౌ")})
+    return text.translate(table)
+
+
+@dataclass(frozen=True)
+class Verse:
+    text: str
+    url: str
+    archive_file: str | None
+    excerpt: bool = False
+
+
+class Corpus:
+    def __init__(self, directory: Path):
+        self.entries = defaultdict(list)
+        self.annotations = {}
+        with ZipFile(directory / "corpus.zip") as bundle:
+            self.editions = json.loads(bundle.read("editions.json"))
+            for work, edition in self.editions.items():
+                for entry in edition["files"]:
+                    for locator, text in read_verses(work, entry, bundle.read(entry["path"]).decode("utf-8")):
+                        self.entries[work, locator].append(Verse(text, entry["upstream"], entry["path"]))
+        self._load_topics(directory)
+        self.search_text = {ref: key(values[0].text) for ref, values in self.entries.items() if len(values) == 1}
+
+    def _load_topics(self, directory):
+        topics = json.loads((directory / "topics.json").read_text(encoding="utf-8"))
+        for deity, annotations in topics.items():
+            guide = directory.parent / "skills" / deity / "references" / "dialogue.md"
+            sections = re.split(r"(?m)^### ", guide.read_text(encoding="utf-8"))[1:]
+            if len(sections) != len(annotations):
+                raise ValueError(f"Topic rows and dialogue sections disagree for {deity}")
+            for section, (citation, english) in zip(sections, annotations):
+                work, locator, _ = parse_citation(citation)
+                location = re.search(r"(?m)^- \*\*Location\*\* (.+)$", section)[1]
+                source_number = ".".join(map(str, locator))
+                if work == "shri-sai-satcharita":
+                    source_number = f"chapter {locator[0]}, ovi {locator[1]}"
+                if source_number not in location:
+                    raise ValueError(f"Topic points to the wrong dialogue section: {citation}")
+                phrase = re.findall(r"(?m)^> (.+)$", section)
+                speaker = re.search(r"(?m)^- \*\*Speaker\*\* (.+)$", section)[1]
+                ref = (work, locator)
+                if work == "shri-sai-satcharita":
+                    witness = re.search(r"(?m)^- \*\*Witness\*\* \[[^\]]+\]\((https://[^)]+)\)", section)
+                    self.entries[ref].append(Verse("\n".join(phrase), witness[1], None, excerpt=True))
+                elif len(self.entries[ref]) != 1 or not all(line in self.entries[ref][0].text.splitlines() for line in phrase):
+                    raise ValueError(f"Dialogue does not match indexed verse: {citation}")
+                self.annotations[ref] = (deity, speaker, [key(term) for term in english])
+
+    def list_texts(self):
+        return {"texts": [
+            dict(id=work, title=edition["title"], language=edition["language"],
+                 coverage=edition["coverage"], available=bool(edition["files"]),
+                 license=edition["license"], note=edition.get("blocker"))
+            for work, edition in self.editions.items()
+        ]}
+
+    def describe(self, ref, script="original"):
+        work, locator = ref
+        edition = self.editions[work]
+        verse, = self.entries[ref]
+        annotation = self.annotations.get(ref)
+        result = dict(
+            work=work, title=edition["title"], locator=".".join(map(str, locator)),
+            language=edition["language"], text=verse.text, source_url=verse.url,
+            archive_file=verse.archive_file, attribution=edition["credit"],
+            license=edition["license"], speaker=annotation[1] if annotation else None,
+            excerpt=verse.excerpt,
+        )
+        if script == "te" and edition["language"] == "sa" and work != "valmiki-ramayana":
+            result["transliteration"] = devanagari_to_telugu(verse.text)
+            result["transliteration_script"] = "Telugu"
+        return result
+
+    def get_passage(self, citation, context=0, script="original"):
+        work, locator, end = parse_citation(citation)
+        chapter, first = locator[:-1], locator[-1]
+        refs = [(work, (*chapter, n)) for n in range(first, end + 1)]
+        missing = [ref[1][-1] for ref in refs if len(self.entries.get(ref, ())) != 1]
+        if missing:
+            ambiguous = [ref[1][-1] for ref in refs if len(self.entries.get(ref, ())) > 1]
+            if ambiguous:
+                status = "ambiguous_numbering"
+            else:
+                status = "archive_pending" if not self.editions[work]["files"] else "not_found"
+            return {"status": status, "missing_verses": missing, "passages": []}
+        nearby = [(work, (*chapter, n)) for n in range(max(first - context, 1), end + context + 1)]
+        passages = [self.describe(ref, script) for ref in nearby if len(self.entries.get(ref, ())) == 1]
+        return {"status": "ok", "passages": passages}
+
+    def search_passages(self, query, deity=None, work=None, limit=5):
+        query = key(query)
+        chosen_work = get_work(work) if work else None
+        name = DEITY_ALIASES.get(title_key(deity)) if deity else None
+        if deity and name is None:
+            raise ValueError(f"Unknown deity: {deity}. Use a Devalok skill name.")
+        scope = DEITIES[name][1] if name else self.editions
+        matches = {}
+        for ref, (_, _, terms) in self.annotations.items():
+            if ref[0] not in scope or chosen_work not in (None, ref[0]):
+                continue
+            weight = sum(len(term) for term in terms if term in query)
+            if weight:
+                matches[ref] = (weight, "curated_topic")
+        for ref, text in self.search_text.items():
+            if ref[0] in scope and chosen_work in (None, ref[0]) and query in text:
+                matches.setdefault(ref, (1, "original_keyword"))
+        ranked = sorted(matches, key=lambda ref: (-matches[ref][0], ref))[:limit]
+        return {"status": "ok" if ranked else "not_found", "passages": [
+            dict(self.describe(ref), match=matches[ref][1]) for ref in ranked
+        ]}

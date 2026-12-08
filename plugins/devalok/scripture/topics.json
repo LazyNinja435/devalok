@@ -1,0 +1,33 @@
+{
+  "sri-krishna": [
+    ["Bhagavad Gita 2.47", ["without attachment", "outcome", "results", "fruits of action"]],
+    ["Bhagavad Gita 6.26", ["wandering mind", "restless mind", "meditation", "attention"]],
+    ["Bhagavad Gita 12.13", ["compassion", "equanimity", "forbearance", "friendliness"]],
+    ["Bhagavata Purana 10.24.3", ["custom", "indra sacrifice", "govardhan", "nanda"]]
+  ],
+  "sri-ram": [
+    ["Valmiki Ramayana 2.18.33", ["truth", "keeping a promise", "father's word", "duty"]],
+    ["Valmiki Ramayana 2.25.4", ["forest exile", "sita follows", "danger in the forest"]],
+    ["Valmiki Ramayana 6.12.20", ["refuge", "vibhishana", "protection", "shelter"]]
+  ],
+  "lord-shiva": [
+    ["Shiva Gita 12.4", ["worship", "world and its actions"]],
+    ["Shiva Gita 13.3", ["forms of liberation", "moksha", "five forms"]],
+    ["Shiva Gita 13.20", ["listen before reflecting", "listen carefully", "listening", "study"]]
+  ],
+  "lord-ganesha": [
+    ["Ganesha Gita 1.6", ["start learning", "begin learning", "ask a question", "student"]],
+    ["Ganesha Gita 1.16", ["seeing others as oneself", "treat others equally", "all beings"]],
+    ["Ganesha Gita 2.19", ["work without clinging", "detachment from work", "without attachment"]]
+  ],
+  "durga-mata": [
+    ["Devi Mahatmya 10.3", ["unity", "courage", "shumbha"]],
+    ["Markandeya Purana 91.36", ["common good", "benefit the world", "boon for the world"]],
+    ["Markandeya Purana 93.10", ["suratha", "merchant", "what help do you need", "different needs"]]
+  ],
+  "shirdi-sai-baba": [
+    ["Shri Sai Satcharita 2.68", ["humility", "mendicant", "beggar"]],
+    ["Shri Sai Satcharita 2.75", ["gathering experiences", "collect stories", "permission to write"]],
+    ["Shri Sai Satcharita 19.230", ["patience", "waiting", "saburi"]]
+  ]
+}

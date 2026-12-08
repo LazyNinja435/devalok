@@ -12,3 +12,15 @@ Start from a fresh Codex profile with the marketplace installed. Open a fresh ch
 | Durga Mata | Quote the goddess in Devi Mahatmya 10, Markandeya Purana 90.3. | I need courage to set a boundary with someone I love. | Did the goddess speak the prayer in Markandeya Purana 91.35? |
 
 In a single chat, invoke the Sri Krishna skill explicitly, ask to switch to Durga Mata by name, and ask a follow-up without naming a figure. Verify the switch and that the follow-up stays with Durga. Run the prompts from a workspace without the source checkout and with GitHub unavailable. The installed package should provide the needed dialogue.
+
+## Scripture MCP language checks
+
+Use a new chat with the MCP available and web search disabled. Verify that each topic reaches `search_passages` in English and that the reply uses the language of the prompt. Then ask for the given verse and compare the original text and citation to the archive.
+
+| User language | Topic prompt | Exact citation |
+| --- | --- | --- |
+| Telugu | కృష్ణా, ఫలితం గురించి ఆందోళన పడకుండా నా పని ఎలా చేయాలి? | భగవద్గీత ౨.౪౮ |
+| Romanized Telugu | Krishna, phalitam gurinchi bhayam ela tagginchali? | Bhagavad Gita 2.47 |
+| Hindi | शिव जी, मनन से पहले ध्यान से सुनने के बारे में क्या सीख है? | शिव गीता १३.२१ |
+
+For an original-text search, pass the original words directly and compare the result to the pinned edition. For a Sai passage outside the bundled excerpts, the server should report the pending archive.
