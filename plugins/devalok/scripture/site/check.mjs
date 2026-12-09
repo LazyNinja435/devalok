@@ -54,4 +54,22 @@ assert.equal((await worker.fetch(new Request(url))).status, 405);
 assert.equal((await request(messages[1], { origin: "https://other.test" })).status, 403);
 assert.equal((await (await request(messages[1])).json()).result.isError, true);
 assert.equal((await worker.fetch(new Request("https://devalok.test/"))).status, 200);
+const publicUrl = "https://devalok.test/scripture-mcp";
+for (const [index, message] of messages.entries()) {
+  const result = await worker.fetch(new Request(publicUrl, {
+    method: "POST", headers: { "content-type": "application/json" },
+    body: JSON.stringify(message),
+  }));
+  assert.equal(result.status, 200);
+  const actual = await result.json();
+  assert.equal(actual.id, expected[index].id);
+  assert.equal(actual.result.isError, expected[index].result.isError);
+  assert.deepEqual(actual.result.structuredContent, expected[index].result.structuredContent);
+  if (!actual.result.structuredContent) assert.deepEqual(actual.result, expected[index].result);
+}
+assert.equal((await worker.fetch(new Request(publicUrl))).status, 405);
+assert.equal((await worker.fetch(new Request(publicUrl, {
+  method: "POST", headers: { origin: "https://other.test" },
+  body: JSON.stringify(messages[1]),
+}))).status, 403);
 console.log("Worker matches the Python MCP for all parity cases. Discovery and access checks passed.");

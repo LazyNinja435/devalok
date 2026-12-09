@@ -15,16 +15,20 @@ SKILLS = {
 
 
 class DevalokPackageTest(unittest.TestCase):
-    def test_marketplace_resolves_to_skills_only_plugin(self):
+    def test_marketplace_resolves_to_skills_and_public_mcp(self):
         catalog = json.loads((ROOT / ".agents/plugins/marketplace.json").read_text())
         plugin, = catalog["plugins"]
         self.assertEqual((ROOT / plugin["source"]["path"]).resolve(), PLUGIN)
         manifest = json.loads((PLUGIN / ".codex-plugin/plugin.json").read_text())
         self.assertEqual(plugin["name"], manifest["name"])
         self.assertEqual((PLUGIN / manifest["skills"]).resolve(), PLUGIN / "skills")
-        self.assertFalse((PLUGIN / "mcp.json").exists())
-        self.assertFalse((PLUGIN / ".mcp.json").exists())
-        self.assertNotIn("mcpServers", manifest)
+        self.assertEqual(manifest["mcpServers"], "./.mcp.json")
+        portable = json.loads((PLUGIN / "mcp.json").read_text())["mcpServers"]["devalok_scripture"]
+        codex = json.loads((PLUGIN / manifest["mcpServers"]).read_text())["mcpServers"]["devalok_scripture"]
+        self.assertEqual(portable["type"], "streamable-http")
+        self.assertEqual(portable["extensions"]["com.openai"]["auth"]["type"], "none")
+        self.assertEqual(portable["url"], codex["url"])
+        self.assertTrue(portable["url"].endswith("/scripture-mcp"))
 
     def test_each_skill_can_read_an_offline_voice_guide(self):
         entries = {path.parent.name: path for path in PLUGIN.glob("skills/*/SKILL.md")}
@@ -53,7 +57,8 @@ class DevalokPackageTest(unittest.TestCase):
                         instructions,
                         rf"https://github\.com/LazyNinja435/devalok/tree/[a-f0-9]{{40}}/sources/{work}\)",
                     )
-                self.assertNotIn("search_passages", instructions)
+                for field in ("devalok_scripture", "get_passage", "search_passages", "list_texts", "bundled dialogue guide"):
+                    self.assertIn(field, instructions)
         sai = (PLUGIN / "drafts/shirdi-sai-baba/SKILL.md").read_text()
         self.assertIn("github.com/LazyNinja435/devalok/blob/", sai)
         self.assertIn("sai.org.in/en/sai-satcharitra/sai-satcharitra-marathi", sai)

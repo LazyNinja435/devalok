@@ -1,6 +1,6 @@
 {
   "name": "devalok",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Six source-grounded devotional conversation skills.",
   "skills": "./skills/",
   "interface": {
@@ -19,5 +19,6 @@
     "brandColor": "#75252C",
     "logo": "./assets/devalok.png",
     "composerIcon": "./assets/devalok.png"
-  }
+  },
+  "mcpServers": "./.mcp.json"
 }

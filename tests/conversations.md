@@ -15,7 +15,7 @@ In a single chat, invoke the Sri Krishna skill explicitly, ask to switch to Durg
 
 ## GitHub source lookup language checks
 
-Install the skills-only preview in a clean Codex profile and open a new chat outside the checkout. For each prompt, verify that the reply uses the language of the prompt. Ask for the given verse, follow its citation to the pinned GitHub file, and compare the original text and speaker to the source.
+Install the preview in a clean Codex profile and open a new chat outside the checkout. For each prompt, verify that the reply uses the language of the prompt. Ask for the given verse, follow its citation to the pinned GitHub file, and compare the original text and speaker to the source.
 
 | User language | Topic prompt | Exact citation |
 | --- | --- | --- |
@@ -24,3 +24,7 @@ Install the skills-only preview in a clean Codex profile and open a new chat out
 | Hindi | शिव जी, मनन से पहले ध्यान से सुनने के बारे में क्या सीख है? | शिव गीता १३.२१ |
 
 Verify that Shirdi Sai Baba is absent from the installed skill list while that skill is kept as a draft.
+
+## Live MCP and offline fallback
+
+With the bundled MCP available, request an exact citation and a topic. Verify the assistant uses the scripture tools and cites the returned edition. Then disable the MCP and verify a fresh chat can still cite the pinned source or bundled guide without inventing a quotation.

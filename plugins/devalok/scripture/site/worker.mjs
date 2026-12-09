@@ -181,7 +181,7 @@ const json = (body, status = 200) => new Response(JSON.stringify(body), {
   status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" },
 });
 
-async function mcp(request) {
+async function mcp(request, publicRequest) {
   let rpc;
   const respond = (field, value, status) => json({ jsonrpc: "2.0", id: rpc?.id ?? null, [field]: value }, status);
   const error = (code, message, status) => respond("error", { code, message }, status);
@@ -217,7 +217,7 @@ async function mcp(request) {
       return error(-32601, "Method not found.");
   }
 
-  if (!request.headers.get("oai-authenticated-user-id")) {
+  if (!publicRequest && !request.headers.get("oai-authenticated-user-id")) {
     return reply({ isError: true, content: [{ type: "text", text: "Connect through the private Devalok Site plugin." }] });
   }
   const tool = data.tools.find(({ name }) => name === params.name);
@@ -234,18 +234,19 @@ async function mcp(request) {
   }
 }
 
-const page = '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Devalok Scripture MCP</title><style>body{font:1.125rem/1.6 Georgia,serif;background:#faf6ed;color:#282419;margin:0}main{max-width:39rem;margin:12vh auto;padding:0 1.5rem}h1{line-height:1.15;font-size:clamp(2rem,7vw,3.6rem);color:#5a261a}code{font-size:.9em}a{color:#732d1c}</style><main><h1>Devalok Scripture MCP</h1><p>Look up numbered verses, search the archive, and see which editions and chapters are available.</p><p>Open <strong>Plugins → Personal → Created by you</strong> in ChatGPT or Codex and connect <strong>Devalok Scripture MCP</strong>.</p><p>Try asking for Bhagavad Gita 2.47 with a Telugu transliteration.</p><p>MCP endpoint <code>/mcp</code></p></main></html>';
+const page = '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Devalok Scripture MCP</title><style>body{font:1.125rem/1.6 Georgia,serif;background:#faf6ed;color:#282419;margin:0}main{max-width:39rem;margin:12vh auto;padding:0 1.5rem}h1{line-height:1.15;font-size:clamp(2rem,7vw,3.6rem);color:#5a261a}code{font-size:.9em}a{color:#732d1c}</style><main><h1>Devalok Scripture MCP</h1><p>Look up numbered verses, search the archive, and see which editions and chapters are available.</p><p>Connect your MCP client to <code>/scripture-mcp</code> (no sign-in required). <a href="https://github.com/LazyNinja435/devalok/blob/main/sources/README.md">Source editions and licenses</a>.</p><p>Try asking for Bhagavad Gita 2.47 with a Telugu transliteration.</p></main></html>';
 
 export default {
   async fetch(request) {
     const url = new URL(request.url);
-    if (url.pathname === "/mcp") {
+    const publicRequest = url.pathname === "/scripture-mcp";
+    if (url.pathname === "/mcp" || publicRequest) {
       if (request.method !== "POST") {
         return new Response(null, { status: 405, headers: { allow: "POST" } });
       }
       const origin = request.headers.get("origin");
       if (origin && origin !== url.origin) return json({ error: "Origin is not allowed." }, 403);
-      return mcp(request);
+      return mcp(request, publicRequest);
     }
     if (url.pathname === "/" && request.method === "GET") {
       return new Response(page, {

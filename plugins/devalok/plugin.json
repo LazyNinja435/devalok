@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "devalok",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Six source-grounded devotional conversation skills.",
   "repository": "https://github.com/LazyNinja435/devalok",
   "extensions": {
