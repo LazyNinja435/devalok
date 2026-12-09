@@ -30,6 +30,19 @@ The skills answer in the user’s language. A known citation can go straight to 
 
 The [Python MCP server](plugins/devalok/scripture/) runs locally over stdio. The [Sites Worker](plugins/devalok/scripture/site/) serves the same read-only scripture tools over HTTP. The marketplace bundles the [public, read-only MCP](https://devalok-scripture-mcp.pruthvi435.chatgpt.site/scripture-mcp), with no sign-in required. The skills fall back to the linked sources and bundled guides when the MCP is unavailable.
 
+## Use Devalok without installing skills
+
+Add the public MCP endpoint above to any compatible client with no authentication.
+`list_deities` returns the six published personas, their aliases, themes, and source works.
+`deity_persona` returns the requested persona's skill and bundled dialogue guide.
+
+For “Krishna, how do I overcome this challenge?”, call `deity_persona` with
+`{"deity":"Krishna"}` and look up a relevant passage. For a philosophical
+question where a scripture-inspired perspective fits, call `list_deities` first
+to pick one relevant voice. Identify it as a portrayal and distinguish verified
+quotation from reflection. The MCP provides materials; the client writes the
+response and decides when to invoke tools.
+
 ## Verify
 
 ```sh

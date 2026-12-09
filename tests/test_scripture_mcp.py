@@ -21,6 +21,38 @@ class ScriptureMcpTest(unittest.TestCase):
             for name in expected:
                 self.assertEqual(bundle.read(name), (ROOT / "sources" / name).read_bytes())
 
+    def test_personas_are_discoverable_and_use_the_published_skills(self):
+        calls = [
+            ("list_deities", {}),
+            ("deity_persona", {"deity": "కృష్ణా"}),
+            ("deity_persona", {"deity": "Bajrangbali"}),
+            ("deity_persona", {"deity": "Shirdi Sai Baba"}),
+            ("deity_persona", {"deity": "../lord-shiva"}),
+            ("search_passages", {"query": "rama", "deity": "lord-hanuman"}),
+        ]
+        messages = [
+            dict(jsonrpc="2.0", id=i, method="tools/call", params={"name": name, "arguments": args})
+            for i, (name, args) in enumerate(calls)
+        ]
+        result = subprocess.run([sys.executable, str(SERVER / "server.py")],
+            input="".join(json.dumps(m) + "\n" for m in messages),
+            capture_output=True, text=True, check=True, timeout=20)
+        roster, krishna, hanuman, draft, invalid, scoped = [
+            json.loads(line)["result"] for line in result.stdout.splitlines()
+        ]
+        ids = {d["id"] for d in roster["structuredContent"]["deities"]}
+        self.assertEqual(ids, {p.parent.name for p in (PLUGIN / "skills").glob("*/SKILL.md")})
+        self.assertNotIn("skill_markdown", roster["structuredContent"]["deities"][0])
+        for deity, result in (("sri-krishna", krishna), ("lord-hanuman", hanuman)):
+            persona = result["structuredContent"]
+            self.assertEqual(persona["id"], deity)
+            self.assertEqual(persona["skill_markdown"], (PLUGIN / "skills" / deity / "SKILL.md").read_text())
+            self.assertEqual(persona["dialogue_markdown"],
+                             (PLUGIN / "skills" / deity / "references/dialogue.md").read_text())
+        self.assertTrue(draft["isError"])
+        self.assertTrue(invalid["isError"])
+        self.assertFalse(scoped.get("isError", False))
+
     def test_stdio_tools(self):
         calls = [
             ("list_texts", {}),
@@ -62,7 +94,7 @@ class ScriptureMcpTest(unittest.TestCase):
                      if (item := json.loads(line))}
         self.assertEqual(responses[0]["protocolVersion"], "2025-11-25")
         self.assertEqual({tool["name"] for tool in responses[1]["tools"]},
-                         {"list_texts", "search_passages", "get_passage"})
+                         {"list_texts", "search_passages", "get_passage", "list_deities", "deity_persona"})
         results = [responses[i]["structuredContent"] for i in range(2, 2 + len(calls))]
         self.assertEqual(len(results[0]["texts"]), 7)
         self.assertEqual([p["locator"] for p in results[1]["passages"]], ["2.46", "2.47", "2.48"])

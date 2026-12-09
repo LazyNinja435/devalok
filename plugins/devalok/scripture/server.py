@@ -4,7 +4,7 @@ import json
 import sys
 from pathlib import Path
 
-from corpus import Corpus
+from corpus import Corpus, PERSONA_GUIDANCE
 
 VERSIONS = ("2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05")
 ANNOTATIONS = {"readOnlyHint": True, "destructiveHint": False, "openWorldHint": False}
@@ -18,6 +18,10 @@ def tool(name, description, properties, required):
 
 
 TOOLS = [
+    tool("list_deities", "List six scripture-inspired Devalok personas and their themes. For a philosophical or devotional question suited to a Hindu scripture perspective, use this to choose a relevant persona, then call deity_persona and look up source passages. If the user names a deity, call deity_persona directly.", {}, []),
+    tool("deity_persona", "Get one published Devalok persona's skill and dialogue guide by name or ID. Use it when the user addresses a deity or wants a scripture-inspired reflection. Do not imply literal divine speech; ground quotations in verified source passages.", {
+        "deity": dict(TEXT, description="Deity name or ID, e.g. Krishna, కృష్ణా, Sri Ram, Bajrangbali, or lord-shiva."),
+    }, ["deity"]),
     tool("list_texts", "List editions and archive coverage. The Marathi Sai archive has a few cited excerpts while the full work is pending.", {}, []),
     tool("get_passage", "Look up a cited verse or up to 10 verses in one chapter of a pinned edition.", {
         "citation": dict(TEXT, description="Title followed by verse locator, for example భగవద్గీత ౨.౪౭, भगवद्गीता २.४७, or Valmiki Ramayana 6.12.20–21."),
@@ -60,7 +64,8 @@ def handle(request, corpus):
         return {"result": {
             "protocolVersion": version if version in VERSIONS else VERSIONS[0],
             "capabilities": {"tools": {}},
-            "serverInfo": {"name": "devalok-scripture", "version": "0.2.0"},
+            "serverInfo": {"name": "devalok-scripture", "version": "0.3.0"},
+            "instructions": PERSONA_GUIDANCE,
         }}
     if method == "ping":
         return {"result": {}}

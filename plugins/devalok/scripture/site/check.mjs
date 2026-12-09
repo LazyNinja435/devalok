@@ -16,6 +16,12 @@ const request = (body, headers = {}) => worker.fetch(new Request(url, {
 
 const calls = [
   ["list_texts", {}],
+  ["list_deities", {}],
+  ["deity_persona", { deity: "Krishna" }],
+  ["deity_persona", { deity: "Bajrangbali" }],
+  ["deity_persona", { deity: "Shirdi Sai Baba" }],
+  ["deity_persona", { deity: "../lord-shiva" }],
+  ["search_passages", { query: "rama", deity: "lord-hanuman" }],
   ["get_passage", { citation: "భగవద్గీత ౨.౪౭", context: 1, script: "te" }],
   ["get_passage", { citation: "Valmiki Ramayana 6.12.20–21" }],
   ["get_passage", { citation: "Ganesha Gita 1.16" }],

@@ -1,7 +1,7 @@
 // The build prepends the corpus data and tool schemas from the Python server.
 const SITE_VERSION = "2026-07-28";
 const HTTP_VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26"];
-const serverInfo = { name: "devalok-scripture", version: "0.2.0" };
+const serverInfo = { name: "devalok-scripture", version: "0.3.0" };
 const capabilities = { tools: {} };
 const combining = new Set(data.combining);
 const editions = new Map(data.texts.texts.map(edition => [edition.id, edition]));
@@ -173,6 +173,13 @@ function validate(args, schema) {
 }
 
 const handlers = new Map([
+  ["list_deities", () => data.deityCatalog],
+  ["deity_persona", ({ deity }) => {
+    const alias = aliasKey(deity);
+    const id = Object.hasOwn(data.deityAliases, alias) ? data.deityAliases[alias] : null;
+    if (!id || !Object.hasOwn(data.personas, id)) throw new InputError("No published persona for " + deity + ". Use list_deities.");
+    return data.personas[id];
+  }],
   ["list_texts", () => data.texts],
   ["get_passage", getPassage],
   ["search_passages", searchPassages],
@@ -205,7 +212,7 @@ async function mcp(request, publicRequest) {
     case "initialize":
       return reply({
         protocolVersion: HTTP_VERSIONS.includes(params.protocolVersion) ? params.protocolVersion : HTTP_VERSIONS[0],
-        capabilities, serverInfo,
+        capabilities, serverInfo, instructions: data.deityCatalog.guidance,
       });
     case "ping":
       return reply({});
@@ -234,7 +241,7 @@ async function mcp(request, publicRequest) {
   }
 }
 
-const page = '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Devalok Scripture MCP</title><style>body{font:1.125rem/1.6 Georgia,serif;background:#faf6ed;color:#282419;margin:0}main{max-width:39rem;margin:12vh auto;padding:0 1.5rem}h1{line-height:1.15;font-size:clamp(2rem,7vw,3.6rem);color:#5a261a}code{font-size:.9em}a{color:#732d1c}</style><main><h1>Devalok Scripture MCP</h1><p>Look up numbered verses, search the archive, and see which editions and chapters are available.</p><p>Connect your MCP client to <code>/scripture-mcp</code> (no sign-in required). <a href="https://github.com/LazyNinja435/devalok/blob/main/sources/README.md">Source editions and licenses</a>.</p><p>Try asking for Bhagavad Gita 2.47 with a Telugu transliteration.</p></main></html>';
+const page = '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Devalok Scripture MCP</title><style>body{font:1.125rem/1.6 Georgia,serif;background:#faf6ed;color:#282419;margin:0}main{max-width:39rem;margin:12vh auto;padding:0 1.5rem}h1{line-height:1.15;font-size:clamp(2rem,7vw,3.6rem);color:#5a261a}code{font-size:.9em}a{color:#732d1c}</style><main><h1>Devalok Scripture MCP</h1><p>Look up verses, search the archive, and use six scripture-inspired deity personas in your MCP client.</p><p>Connect your MCP client to <code>/scripture-mcp</code> (no sign-in required). <a href="https://github.com/LazyNinja435/devalok/blob/main/sources/README.md">Source editions and licenses</a>.</p><p>Try asking for Bhagavad Gita 2.47 with a Telugu transliteration.</p></main></html>';
 
 export default {
   async fetch(request) {

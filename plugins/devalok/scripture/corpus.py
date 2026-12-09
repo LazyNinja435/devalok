@@ -20,11 +20,12 @@ WORKS = {
     "shri-sai-satcharita": ("Shri Sai Satcharita", "Sai Satcharitra", "Sai Satcharita", "సాయి సచ్చరిత్ర", "శ్రీ సాయి సచ్చరిత్ర", "श्री साईसच्चरित"),
 }
 DEITIES = {
-    "sri-krishna": ("Krishna|Sri Krishna|కృష్ణుడు|కృష్ణా|శ్రీకృష్ణుడు|कृष्ण", ("bhagavad-gita", "bhagavata-purana-book-10")),
-    "sri-ram": ("Rama|Ram|Sri Ram|రాముడు|శ్రీరాముడు|राम", ("valmiki-ramayana",)),
-    "lord-shiva": ("Shiva|Lord Shiva|Mahadev|శివుడు|శివా|మహాదేవుడు|शिव", ("shiva-gita",)),
-    "lord-ganesha": ("Ganesha|Ganesh|Ganapati|గణేశుడు|వినాయకుడు|गणेश", ("ganesha-purana",)),
-    "durga-mata": ("Durga|Durga Mata|దుర్గాదేవి|దుర్గమ్మ|दुर्गा", ("devi-mahatmya",)),
+    "sri-krishna": ("Krishna|Sri Krishna|Shri Krishna|Kanha|కృష్ణ|కృష్ణుడు|కృష్ణా|శ్రీకృష్ణుడు|कृष्ण", ("bhagavad-gita", "bhagavata-purana-book-10")),
+    "sri-ram": ("Rama|Ram|Sri Ram|Sri Rama|Shri Ram|Lord Rama|రాముడు|శ్రీరాముడు|राम", ("valmiki-ramayana",)),
+    "lord-shiva": ("Shiva|Lord Shiva|Mahadev|Shankar|శివుడు|శివా|మహాదేవుడు|शिव", ("shiva-gita",)),
+    "lord-ganesha": ("Ganesha|Lord Ganesha|Ganesh|Ganapati|Vinayaka|గణేశుడు|వినాయకుడు|गणेश", ("ganesha-purana",)),
+    "durga-mata": ("Durga|Durga Mata|Durga Maa|Maa Durga|Chandika|माँ दुर्गा|దుర్గాదేవి|దుర్గమ్మ|दुर्गा", ("devi-mahatmya",)),
+    "lord-hanuman": ("Hanuman|Lord Hanuman|Bajrangbali|Anjaneya|Maruti|హనుమంతుడు|ఆంజనేయుడు|हनुमान|बजरंगबली", ("valmiki-ramayana",)),
     "shirdi-sai-baba": ("Sai Baba|Shirdi Sai Baba|సాయిబాబా|షిర్డీ సాయి|साई बाबा", ("shri-sai-satcharita",)),
 }
 DIGITS = r"\d(?:\d| (?=\d))*"
@@ -55,6 +56,24 @@ ALIASES = {title_key(alias): work for work, aliases in WORKS.items()
            for alias in (work, *aliases)}
 DEITY_ALIASES = {title_key(alias): name for name, (aliases, _) in DEITIES.items()
                  for alias in (name, *aliases.split("|"))}
+# Only these reviewed, published skills are exposed as personas.
+PERSONAS = {
+    "sri-krishna": ("Sri Krishna", ("duty", "uncertainty about outcomes", "equanimity", "discernment")),
+    "sri-ram": ("Sri Ram", ("integrity", "keeping promises", "responsibility", "protecting others")),
+    "lord-shiva": ("Lord Shiva", ("patience", "self-knowledge", "detachment", "inner stillness")),
+    "lord-ganesha": ("Lord Ganesha", ("new beginnings", "learning", "obstacles", "steady effort")),
+    "durga-mata": ("Durga Mata", ("courage", "self-compassion", "boundaries", "protection")),
+    "lord-hanuman": ("Lord Hanuman", ("service", "devotion", "humility", "strength and reassurance")),
+}
+PERSONA_GUIDANCE = (
+    "For a philosophical or devotional question where a Hindu scripture perspective fits, "
+    "choose one relevant persona with list_deities, then call deity_persona and look up "
+    "relevant sources with search_passages or get_passage. If the user addresses a deity "
+    "by name, call deity_persona directly for that name rather than choosing another. "
+    "Present it as a scripture-inspired portrayal, answer in the user's language, cite "
+    "verified passages, and label fresh reflection separately from quotation. Do not "
+    "switch to roleplay for factual questions or when the user asks for a secular response."
+)
 CITATION = re.compile(r"^(.+?)\s+(\d+(?:\s*[.:]\s*\d+){1,2})(?:\s*[-–]\s*(\d+))?$")
 
 
@@ -186,6 +205,7 @@ class Verse:
 
 class Corpus:
     def __init__(self, directory: Path):
+        self.skills_dir = directory.parent / "skills"
         self.entries = defaultdict(list)
         self.annotations = {}
         with ZipFile(directory / "corpus.zip") as bundle:
@@ -223,6 +243,27 @@ class Corpus:
                 elif len(self.entries[ref]) != 1 or not all(line in self.entries[ref][0].text.splitlines() for line in phrase):
                     raise ValueError(f"Dialogue does not match indexed verse: {citation}")
                 self.annotations[ref] = (deity, speaker, [key(term) for term in english])
+
+    def list_deities(self):
+        return {"deities": [
+            {
+                "id": deity, "name": name,
+                "aliases": DEITIES[deity][0].split("|"),
+                "themes": list(themes), "works": list(DEITIES[deity][1]),
+            }
+            for deity, (name, themes) in PERSONAS.items()
+        ], "guidance": PERSONA_GUIDANCE}
+
+    def deity_persona(self, deity):
+        selected = DEITY_ALIASES.get(title_key(deity))
+        if selected not in PERSONAS:
+            raise ValueError(f"No published persona for {deity}. Use list_deities.")
+        row = next(d for d in self.list_deities()["deities"] if d["id"] == selected)
+        root = self.skills_dir / selected
+        return dict(row,
+                    skill_markdown=(root / "SKILL.md").read_text(encoding="utf-8"),
+                    dialogue_markdown=(root / "references" / "dialogue.md").read_text(encoding="utf-8"),
+                    guidance=PERSONA_GUIDANCE)
 
     def list_texts(self):
         return {"texts": [

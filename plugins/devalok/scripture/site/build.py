@@ -61,6 +61,8 @@ def build(dist):
     module_data = {
         "tools": TOOLS,
         "texts": corpus.list_texts(),
+        "deityCatalog": corpus.list_deities(),
+        "personas": {row["id"]: corpus.deity_persona(row["id"]) for row in corpus.list_deities()["deities"]},
         "credits": {work: edition["credit"] for work, edition in corpus.editions.items()},
         "aliases": ALIASES,
         "deityAliases": DEITY_ALIASES,
