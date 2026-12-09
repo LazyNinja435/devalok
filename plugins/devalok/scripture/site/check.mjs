@@ -16,6 +16,19 @@ const request = (body, headers = {}) => worker.fetch(new Request(url, {
 
 const calls = [
   ["list_texts", {}],
+  ...[
+    ["Mahadev", "How do I learn to be more patient?"],
+    ["Shiva", "What is anger?"],
+    ["Shiva", "how do I configure a printer?"],
+    ["Shiva", "Shiva Gita 13.23"],
+    ["Shiva", "Shiva Gita 13.2"],
+    ["Shiva", "What does Bhagavad Gita 2.47 say?"],
+    ["Krishna", "How can I stop worrying about results?"],
+    ["Rama", "How do I keep a promise?"],
+    ["Hanuman", "How can I reassure someone?"],
+    ["Ganapati", "How do I begin learning?"],
+    ["Durga", "How can I find courage?"],
+  ].map(([deity, question]) => ["deity_context", { deity, question }]),
   ["list_deities", {}],
   ["deity_persona", { deity: "Krishna" }],
   ["deity_persona", { deity: "Bajrangbali" }],

@@ -22,7 +22,7 @@ From the CLI, use `codex plugin add devalok@devalok` after adding the marketplac
 codex plugin marketplace add LazyNinja435/devalok --ref main
 ```
 
-The preview is version 0.5.1 and includes six deities. The [Shirdi Sai Baba draft](plugins/devalok/drafts/shirdi-sai-baba/) is kept separately while the complete Marathi archive is pending.
+The preview is version 0.5.2 and includes six deities. The [Shirdi Sai Baba draft](plugins/devalok/drafts/shirdi-sai-baba/) is kept separately while the complete Marathi archive is pending.
 
 ## Scripture lookup in any conversation language
 
@@ -36,12 +36,14 @@ Add the public MCP endpoint above to any compatible client with no authenticatio
 `list_deities` returns the six published personas, their aliases, themes, and source works.
 `deity_persona` returns the requested persona's skill and bundled dialogue guide.
 
-For “Krishna, how do I overcome this challenge?”, call `deity_persona` with
-`{"deity":"Krishna"}` and look up a relevant passage. For a philosophical
-question where a scripture-inspired perspective fits, call `list_deities` first
-to pick one relevant voice. Identify it as a portrayal and distinguish verified
-quotation from reflection. The MCP provides materials; the client writes the
-response and decides when to invoke tools.
+For “Krishna, how do I overcome this challenge?”, call `deity_context` with the
+named deity and question. For an unnamed philosophical question suited to
+this perspective, use `list_deities` to choose a voice first. Each supported
+passage includes its verified speaker, original text, Devalok working English
+translation, and edition link. A match may be limited to the original scene;
+no match returns `no_source`, not a cross-deity or improvised answer. The
+client writes the response. Include optional `topic` for a short English
+rendering of a question asked in another language.
 
 ## Verify
 

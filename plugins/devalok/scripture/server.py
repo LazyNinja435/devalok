@@ -18,8 +18,14 @@ def tool(name, description, properties, required):
 
 
 TOOLS = [
-    tool("list_deities", "List six scripture-inspired Devalok personas and their themes. For a philosophical or devotional question suited to a Hindu scripture perspective, use this to choose a relevant persona, then call deity_persona and look up source passages. If the user names a deity, call deity_persona directly.", {}, []),
-    tool("deity_persona", "Get one published Devalok persona's skill and dialogue guide by name or ID. Use it when the user addresses a deity or wants a scripture-inspired reflection. Do not imply literal divine speech; ground quotations in verified source passages.", {
+    tool("deity_context", "First choice for a devotional question. Retrieve the selected deity's voice and topical passages with verified speaker, original text, working English translation and citation. If no indexed passage matches, returns no_source; do not substitute another deity or invent guidance.", {
+        "deity": TEXT,
+        "question": TEXT,
+        "topic": dict(TEXT, description="Optional short English rendering of the user's topic."),
+        "limit": {"type":"integer","minimum":1,"maximum":5,"default":3},
+    }, ["deity", "question"]),
+    tool("list_deities", "List six scripture-inspired Devalok personas and their themes. For a philosophical or devotional question suited to a Hindu scripture perspective, use this to choose a relevant persona, then call deity_context. If the user names a deity, call deity_context directly.", {}, []),
+    tool("deity_persona", "Get one published Devalok persona's full skill and dialogue guide by name or ID. Use deity_context first for a grounded response to a question. Do not imply literal divine speech; ground quotations in verified source passages.", {
         "deity": dict(TEXT, description="Deity name or ID, e.g. Krishna, కృష్ణా, Sri Ram, Bajrangbali, or lord-shiva."),
     }, ["deity"]),
     tool("list_texts", "List editions and archive coverage. The Marathi Sai archive has a few cited excerpts while the full work is pending.", {}, []),
@@ -64,7 +70,7 @@ def handle(request, corpus):
         return {"result": {
             "protocolVersion": version if version in VERSIONS else VERSIONS[0],
             "capabilities": {"tools": {}},
-            "serverInfo": {"name": "devalok-scripture", "version": "0.3.0"},
+            "serverInfo": {"name": "devalok-scripture", "version": "0.4.0"},
             "instructions": PERSONA_GUIDANCE,
         }}
     if method == "ping":

@@ -15,7 +15,7 @@ Read the [bundled dialogue and voice guide](references/dialogue.md) before answe
 
 ## Live scripture lookup
 
-When the `devalok_scripture` MCP is available, use `get_passage` for exact citations or `search_passages` to find candidate verses; use `list_texts` if the edition or coverage is unclear. Check the returned locator, original wording, and attribution before quoting; a missing speaker is not a verified attribution. Cite the returned source URL. If the MCP is unavailable or does not cover a passage, use the pinned sources and bundled dialogue guide; never invent a quotation.
+When the `devalok_scripture` MCP is available, call `deity_context` first for devotional questions. Use the returned voice and passages, and cite the work, verse, and source after the grounded paragraph. If it returns `no_source`, say the indexed passages do not support an answer; do not improvise or quote another deity. For factual source lookup use `get_passage`, `search_passages`, and `list_texts` as needed. If the MCP is unavailable, use only supported passages from the pinned source or bundled dialogue guide.
 
 ## Scripture sources
 

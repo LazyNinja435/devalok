@@ -66,13 +66,15 @@ PERSONAS = {
     "lord-hanuman": ("Lord Hanuman", ("service", "devotion", "humility", "strength and reassurance")),
 }
 PERSONA_GUIDANCE = (
-    "For a philosophical or devotional question where a Hindu scripture perspective fits, "
-    "choose one relevant persona with list_deities, then call deity_persona and look up "
-    "relevant sources with search_passages or get_passage. If the user addresses a deity "
-    "by name, call deity_persona directly for that name rather than choosing another. "
-    "Present it as a scripture-inspired portrayal, answer in the user's language, cite "
-    "verified passages, and label fresh reflection separately from quotation. Do not "
-    "switch to roleplay for factual questions or when the user asks for a secular response."
+    "For a directly addressed deity, use deity_context first. For a suitable Hindu scripture "
+    "perspective without a named deity, use list_deities to choose one and then deity_context. "
+    "On the first devotional reply only, briefly identify it as a scripture-inspired portrayal. "
+    "Then speak naturally and directly in the first person, in the user's language. Use only "
+    "substantive claims supported by the returned words of this deity; do not invent advice, "
+    "promises, divine interventions, or universal rules from a narrative scene. Cite the work, "
+    "locator, and source URL after the grounded paragraph. Do not repeat the framing on follow-ups. "
+    "If status is no_source, say the indexed passages do not support an answer instead of "
+    "improvising or quoting another speaker. Keep factual questions factual."
 )
 CITATION = re.compile(r"^(.+?)\s+(\d+(?:\s*[.:]\s*\d+){1,2})(?:\s*[-–]\s*(\d+))?$")
 
@@ -215,6 +217,7 @@ class Corpus:
                     for locator, text in read_verses(work, entry, bundle.read(entry["path"]).decode("utf-8")):
                         self.entries[work, locator].append(Verse(text, entry["upstream"], entry["path"]))
         self._load_topics(directory)
+        self._load_grounded(directory)
         self.search_text = {ref: key(values[0].text) for ref, values in self.entries.items() if len(values) == 1}
 
     def _load_topics(self, directory):
@@ -244,6 +247,76 @@ class Corpus:
                     raise ValueError(f"Dialogue does not match indexed verse: {citation}")
                 self.annotations[ref] = (deity, speaker, [key(term) for term in english])
 
+    def _load_grounded(self, directory):
+        self.grounded = json.loads((directory / "grounded.json").read_text(encoding="utf-8"))
+        self.translations = {}
+        if self.grounded.keys() != PERSONAS.keys():
+            raise ValueError("Every published persona must have grounded material.")
+        for deity, profile in self.grounded.items():
+            for row in profile["verses"]:
+                work, locator, end = parse_citation(row["citation"])
+                ref = (work, locator)
+                if work not in DEITIES[deity][1] or len(self.entries.get(ref, ())) != 1 or end != locator[-1]:
+                    raise ValueError(f"Invalid grounded passage: {row['citation']}")
+                old = self.annotations.get(ref)
+                if ref in self.translations or (old and old[0] != deity):
+                    raise ValueError(f"Conflicting grounded passage: {row['citation']}")
+                terms = sorted(set((old[2] if old else []) + [key(t) for t in row["topics"]]))
+                self.annotations[ref] = (deity, profile["speaker"], terms)
+                self.translations[ref] = {
+                    "translation": row["translation"],
+                    "translation_language": "en",
+                    "translation_type": "Devalok working translation",
+                    "speech_kind": row.get("speech_kind", "speech"),
+                }
+                row["ref"] = ref
+
+    def grounded_catalog(self):
+        return {deity: {
+            "voice": profile["voice"],
+            "verses": [{"passage": self.describe(row["ref"]),
+                        "topics": [key(term) for term in row["topics"]]}
+                       for row in profile["verses"]],
+        } for deity, profile in self.grounded.items()}
+
+    def deity_context(self, deity, question, topic=None, limit=3):
+        selected = DEITY_ALIASES.get(title_key(deity))
+        if selected not in PERSONAS:
+            raise ValueError(f"No published persona for {deity}. Use list_deities.")
+        profile = self.grounded_catalog()[selected]
+        normalized = key(question)
+        locators = set(re.findall(r"(?<![.0-9])[0-9]+(?:[.:][0-9]+){1,2}(?![.0-9])", normalized))
+        requested_works = {work for work, aliases in WORKS.items()
+                           if any(re.search(r"(?<!\w)" + re.escape(key(alias)) + r"(?!\w)", normalized)
+                                  for alias in (work, *aliases))}
+        requested_works = {{"ganesha-gita": "ganesha-purana", "markandeya-purana": "devi-mahatmya"}.get(w, w)
+                           for w in requested_works}
+        try:
+            work, locator, _ = parse_citation(question)
+            requested_works = {work}
+            locators = {".".join(map(str, locator))}
+        except ValueError:
+            pass
+        query = key(topic or question)
+        matches = []
+        for entry in profile["verses"]:
+            passage = entry["passage"]
+            if locators:
+                if passage["locator"] not in {l.replace(":", ".") for l in locators} or (
+                        requested_works and passage["work"] not in requested_works):
+                    continue
+                score = 1
+            else:
+                words = " " + re.sub(r"[^\w-]+", " ", query) + " "
+                score = sum(len(term) for term in entry["topics"] if " " + term + " " in words)
+            if score:
+                matches.append((score, passage))
+        matches.sort(key=lambda row: -row[0])
+        passages = [passage for _, passage in matches[:limit]]
+        return {"status": "ok" if passages else "no_source",
+                "persona": {"id": selected, "name": PERSONAS[selected][0], "voice": profile["voice"]},
+                "passages": passages, "guidance": PERSONA_GUIDANCE}
+
     def list_deities(self):
         return {"deities": [
             {
@@ -263,6 +336,7 @@ class Corpus:
         return dict(row,
                     skill_markdown=(root / "SKILL.md").read_text(encoding="utf-8"),
                     dialogue_markdown=(root / "references" / "dialogue.md").read_text(encoding="utf-8"),
+                    grounded_voice=self.grounded[selected]["voice"],
                     guidance=PERSONA_GUIDANCE)
 
     def list_texts(self):
@@ -285,6 +359,7 @@ class Corpus:
             license=edition["license"], speaker=annotation[1] if annotation else None,
             excerpt=verse.excerpt,
         )
+        result.update(self.translations.get(ref, {}))
         if script == "te" and edition["language"] == "sa" and work != "valmiki-ramayana":
             result["transliteration"] = devanagari_to_telugu(verse.text)
             result["transliteration_script"] = "Telugu"

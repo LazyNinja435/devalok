@@ -10,7 +10,7 @@ from pathlib import Path
 SCRIPTURE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(SCRIPTURE))
 
-from corpus import ALIASES, DEITIES, DEITY_ALIASES, Corpus, devanagari_to_telugu
+from corpus import ALIASES, DEITIES, DEITY_ALIASES, WORKS, Corpus, devanagari_to_telugu
 from server import TOOLS
 
 
@@ -62,6 +62,11 @@ def build(dist):
         "tools": TOOLS,
         "texts": corpus.list_texts(),
         "deityCatalog": corpus.list_deities(),
+        "grounded": corpus.grounded_catalog(),
+        "workAliases": {work: list(aliases) for work, aliases in WORKS.items()},
+        "translationsByWork": {work: {".".join(map(str, locator)): value
+                                       for (name, locator), value in corpus.translations.items() if name == work}
+                               for work in works},
         "personas": {row["id"]: corpus.deity_persona(row["id"]) for row in corpus.list_deities()["deities"]},
         "credits": {work: edition["credit"] for work, edition in corpus.editions.items()},
         "aliases": ALIASES,

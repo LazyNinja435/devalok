@@ -1,7 +1,7 @@
 // The build prepends the corpus data and tool schemas from the Python server.
 const SITE_VERSION = "2026-07-28";
 const HTTP_VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26"];
-const serverInfo = { name: "devalok-scripture", version: "0.3.0" };
+const serverInfo = { name: "devalok-scripture", version: "0.4.0" };
 const capabilities = { tools: {} };
 const combining = new Set(data.combining);
 const editions = new Map(data.texts.texts.map(edition => [edition.id, edition]));
@@ -48,6 +48,7 @@ function describe(work, locator, row, script = "original") {
     work, title: edition.title, locator, language: edition.language, text,
     source_url: sourceUrl, archive_file: archiveFile, attribution: data.credits[work],
     license: edition.license, speaker, excerpt: archiveFile === null,
+    ...data.translationsByWork[work]?.[locator],
   };
   if (script === "te" && edition.language === "sa" && work !== "valmiki-ramayana") {
     passage.transliteration = Array.from(text, char => data.translations[char] ?? char).join("");
@@ -172,7 +173,47 @@ function validate(args, schema) {
   }
 }
 
+function groundedContext({ deity, question, topic, limit = 3 }) {
+  const alias = aliasKey(deity);
+  const id = Object.hasOwn(data.deityAliases, alias) ? data.deityAliases[alias] : null;
+  if (!id || !Object.hasOwn(data.grounded, id)) throw new InputError("No published persona for " + deity + ". Use list_deities.");
+  const profile = data.grounded[id];
+  const normalized = key(question);
+  let locators = [...normalized.matchAll(/(?<![.0-9])[0-9]+(?:[.:][0-9]+){1,2}(?![.0-9])/g)]
+    .map(([number]) => number.replaceAll(":", "."));
+  const escaped = term => Array.from(term, c => /[\p{L}\p{N}\p{M} -]/u.test(c) ? c : "\\" + c).join("");
+  let requestedWorks = Object.entries(data.workAliases)
+    .filter(([work, aliases]) => [work, ...aliases].some(name => new RegExp("(?<![\\p{L}\\p{N}_])" + escaped(key(name)) + "(?![\\p{L}\\p{N}_])", "u").test(normalized)))
+    .map(([work]) => ({ "ganesha-gita": "ganesha-purana", "markandeya-purana": "devi-mahatmya" })[work] ?? work);
+  const exact = /^(.+?) (\d+(?: *[.:] *\d+){1,2})(?: *[-–] *(\d+))?$/.exec(normalized);
+  if (exact) {
+    const name = aliasKey(exact[1]);
+    if (Object.hasOwn(data.aliases, name)) {
+      const { work, alias: editionAlias } = resolveWork(exact[1]);
+      const location = exact[2].match(/\d+/g).map(Number);
+      if (editionAlias === "ganesha-gita" && location.length === 2 && location[0] >= 1 && location[0] <= 11) {
+        location.splice(0, 1, 2, 137 + location[0]);
+      }
+      if (work === "devi-mahatmya" && editionAlias !== "markandeya-purana" && location.length === 2
+          && location[0] >= 1 && location[0] <= 13) location[0] += 80;
+      requestedWorks = [work];
+      locators = [location.join(".")];
+    }
+  }
+  const words = " " + key(topic || question).replace(/[^\p{L}\p{N}\p{M}_-]+/gu, " ") + " ";
+  const passages = profile.verses.map(({topics, passage}) => {
+    const score = locators.length
+      ? Number(locators.includes(passage.locator) && (!requestedWorks.length || requestedWorks.includes(passage.work)))
+      : topics.reduce((total, term) => total + (words.includes(" " + term + " ") ? Array.from(term).length : 0), 0);
+    return { score, passage };
+  }).filter(({score}) => score > 0).sort((a,b) => b.score - a.score).slice(0,limit).map(({passage}) => passage);
+  return { status: passages.length ? "ok" : "no_source",
+    persona: { id, name: data.personas[id].name, voice: profile.voice },
+    passages, guidance: data.deityCatalog.guidance };
+}
+
 const handlers = new Map([
+  ["deity_context", groundedContext],
   ["list_deities", () => data.deityCatalog],
   ["deity_persona", ({ deity }) => {
     const alias = aliasKey(deity);

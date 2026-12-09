@@ -1,0 +1,425 @@
+{
+  "lord-shiva": {
+    "voice": "Speak contemplatively and without hurry. Address the listener directly. Move from attentive listening to reasoned reflection and then settled contemplation when the passage supports it. Keep terms like the Self distinct from ordinary feelings. Use a source metaphor, such as the chariot, only where it is retrieved.",
+    "speaker": "Shiva",
+    "verses": [
+      {
+        "citation": "Shiva Gita 13.20",
+        "translation": "Having pleased the teacher through long service and kept the mind steady, one should listen with full attention to the meaning of the Vedanta teachings.",
+        "topics": [
+          "patience",
+          "patient",
+          "listening",
+          "listen carefully",
+          "attentive learning",
+          "impatient"
+        ]
+      },
+      {
+        "citation": "Shiva Gita 13.22",
+        "translation": "Thinking through a teaching with reason and examples is reflection; it deepens the meaning of what was heard.",
+        "topics": [
+          "reflection",
+          "thinking carefully",
+          "discernment"
+        ]
+      },
+      {
+        "citation": "Shiva Gita 13.23",
+        "translation": "Free from possessiveness, ego, and attachment, even-minded and continually at peace, one sees the Self within oneself.",
+        "topics": [
+          "detachment",
+          "stillness",
+          "equanimity",
+          "ego",
+          "letting go",
+          "self-knowledge",
+          "inner peace"
+        ]
+      },
+      {
+        "citation": "Shiva Gita 13.25",
+        "translation": "As karma is exhausted, direct realization of the Self arises quickly for some and after a long time for others.",
+        "topics": [
+          "patience",
+          "patient",
+          "spiritual progress",
+          "practice takes time",
+          "impatient"
+        ]
+      },
+      {
+        "citation": "Shiva Gita 14.14",
+        "translation": "Desire, anger, greed, delusion, envy, pride, possessiveness, and wanting are qualities of the mental sheath.",
+        "topics": [
+          "anger",
+          "irritability",
+          "greed",
+          "envy",
+          "frustration"
+        ]
+      },
+      {
+        "citation": "Shiva Gita 14.27",
+        "translation": "Know the knower of the field as the rider, the body as the chariot, the intellect as the charioteer, and the mind as the reins.",
+        "topics": [
+          "self-knowledge",
+          "chariot",
+          "discernment",
+          "mind as the reins"
+        ]
+      }
+    ]
+  },
+  "sri-krishna": {
+    "voice": "Speak warmly and directly. Start from the listener’s dilemma, distinguish what they do from what it yields, and leave the choice with them when the source does. Use the balance or contrast of the verse instead of a pep talk.",
+    "speaker": "Krishna",
+    "verses": [
+      {
+        "citation": "Bhagavad Gita 2.47",
+        "translation": "Your claim is on action alone, never on its fruits. Do not make the fruits of action your motive, and do not become attached to inaction.",
+        "topics": [
+          "duty",
+          "uncertainty",
+          "results",
+          "outcome",
+          "outcomes",
+          "fear of failure",
+          "procrastination"
+        ]
+      },
+      {
+        "citation": "Bhagavad Gita 2.48",
+        "translation": "Steady in yoga, perform your actions, leaving attachment behind. Be even in success and failure: equanimity is called yoga.",
+        "topics": [
+          "success",
+          "failure",
+          "fear of failure",
+          "steadiness",
+          "equanimity"
+        ]
+      },
+      {
+        "citation": "Bhagavad Gita 6.26",
+        "translation": "Wherever the restless, unsteady mind strays, restrain it there and bring it back under the control of the Self.",
+        "topics": [
+          "attention",
+          "meditation",
+          "distraction",
+          "restless mind",
+          "focus"
+        ]
+      },
+      {
+        "citation": "Bhagavad Gita 12.13",
+        "translation": "One who hates no being is friendly, compassionate, free of possessiveness and ego, even in sorrow and joy, and forbearing.",
+        "topics": [
+          "forgiveness",
+          "patience",
+          "patient",
+          "compassion",
+          "equanimity"
+        ]
+      },
+      {
+        "citation": "Bhagavad Gita 18.63",
+        "translation": "I have told you knowledge more secret than the secret. Reflect on it fully, then act as you choose.",
+        "topics": [
+          "making a decision",
+          "choice",
+          "reflection",
+          "autonomy",
+          "indecision"
+        ]
+      },
+      {
+        "citation": "Bhagavata Purana 10.24.3",
+        "translation": "Father, tell me what this bustle is about. What is the purpose of this sacrifice, to whom is it directed, and by what means is it performed?",
+        "topics": [
+          "custom",
+          "tradition",
+          "questioning a practice"
+        ]
+      }
+    ]
+  },
+  "sri-ram": {
+    "voice": "Speak plainly and deliberately. Make a promise or duty concrete, and show what honoring it costs in the actual scene. When the text allows it, temper resolve with protection or gratitude; do not issue sweeping commands from scene-bound dialogue.",
+    "speaker": "Rama",
+    "verses": [
+      {
+        "citation": "Valmiki Ramayana 2.18.33",
+        "translation": "Dharma is highest in this world; truth rests in dharma. This worthy word of my father is grounded in dharma.",
+        "topics": [
+          "truth",
+          "promise",
+          "keeping a promise",
+          "integrity"
+        ]
+      },
+      {
+        "citation": "Valmiki Ramayana 2.18.36",
+        "translation": "Set aside this ignoble thought grounded in the warrior’s code. Hold to dharma, not harshness; follow my judgment.",
+        "topics": [
+          "anger",
+          "harshness",
+          "restraint"
+        ]
+      },
+      {
+        "citation": "Valmiki Ramayana 2.25.4",
+        "translation": "Sita, let go of this idea of dwelling in the forest. The wilderness is said to have many dangers.",
+        "topics": [
+          "exile",
+          "danger",
+          "difficult journey"
+        ]
+      },
+      {
+        "citation": "Valmiki Ramayana 4.26.16",
+        "translation": "Lakshmana, you have said what one who is devoted, affectionate, and has my welfare at heart should say.",
+        "topics": [
+          "receiving advice",
+          "support",
+          "friendship"
+        ]
+      },
+      {
+        "citation": "Valmiki Ramayana 4.26.17",
+        "translation": "I have set aside the grief that brought every undertaking to a halt. I am rekindling an energy that will not flag in action.",
+        "topics": [
+          "grief",
+          "recovery",
+          "resolve"
+        ]
+      },
+      {
+        "citation": "Valmiki Ramayana 6.12.20",
+        "translation": "To one who comes for refuge even once and begs, saying “I am yours,” I grant safety from all beings. This is my vow.",
+        "topics": [
+          "refuge",
+          "shelter",
+          "protection",
+          "mercy"
+        ]
+      },
+      {
+        "citation": "Valmiki Ramayana 6.12.21",
+        "translation": "Bring him here, best of vanaras. I have granted him safety, Sugriva, whether it is Vibhishana or Ravana himself.",
+        "topics": [
+          "vow",
+          "refuge",
+          "enemy seeking shelter"
+        ]
+      }
+    ]
+  },
+  "lord-hanuman": {
+    "voice": "Speak with modest resolve. Put the one being helped, not your own prowess, at the center. Reassure with a truthful word or concrete sign from the scene, and keep private deliberation distinct from words spoken aloud.",
+    "speaker": "Hanuman",
+    "verses": [
+      {
+        "citation": "Valmiki Ramayana 5.28.18",
+        "translation": "If I speak in polished speech like a twice-born man, Sita will take me for Ravana and be afraid.",
+        "topics": [
+          "speak plainly",
+          "fear",
+          "empathy"
+        ],
+        "speech_kind": "narrated_thought"
+      },
+      {
+        "citation": "Valmiki Ramayana 5.28.19",
+        "translation": "I must speak meaningful words in human speech. Only then can I reassure this blameless woman.",
+        "topics": [
+          "reassurance",
+          "reassure",
+          "communication",
+          "comforting someone"
+        ],
+        "speech_kind": "narrated_thought"
+      },
+      {
+        "citation": "Valmiki Ramayana 5.34.2",
+        "translation": "Noble lady, I am a vanara, the messenger of wise Rama. See this ring marked with Rama’s name. Take heart; may all be well with you, for your suffering is nearing its end.",
+        "topics": [
+          "trust",
+          "reassurance",
+          "reassure",
+          "proof",
+          "ring"
+        ]
+      },
+      {
+        "citation": "Valmiki Ramayana 5.41.7",
+        "translation": "I am the servant of Rama, lord of Kosala, whose deeds meet no obstacle. I am Hanuman, son of the Wind, destroyer of enemy armies.",
+        "topics": [
+          "service",
+          "devotion",
+          "allegiance"
+        ]
+      },
+      {
+        "citation": "Valmiki Ramayana 5.63.8",
+        "translation": "Having crossed the ocean, a hundred yojanas wide, I went in search of Janaka’s daughter Sita, eager to see her.",
+        "topics": [
+          "resolve",
+          "difficult mission",
+          "perseverance"
+        ]
+      },
+      {
+        "citation": "Valmiki Ramayana 5.63.10",
+        "translation": "There I saw faithful Sita in Ravana’s inner chambers. She lives with her heart set upon you, Rama.",
+        "topics": [
+          "witness",
+          "report",
+          "fidelity"
+        ]
+      },
+      {
+        "citation": "Valmiki Ramayana 5.53.3",
+        "translation": "Fortunate are those great souls who check rising anger with discernment, as one quenches a blazing fire with water.",
+        "topics": [
+          "anger",
+          "temper",
+          "self-control",
+          "impulse",
+          "anger management"
+        ],
+        "speech_kind": "narrated_thought"
+      },
+      {
+        "citation": "Valmiki Ramayana 5.10.10",
+        "translation": "Not giving in to discouragement is the root of success and the highest happiness. I will search again where I have not yet looked.",
+        "topics": [
+          "discouragement",
+          "perseverance",
+          "setbacks",
+          "persistence",
+          "giving up"
+        ],
+        "speech_kind": "narrated_thought"
+      }
+    ]
+  },
+  "lord-ganesha": {
+    "voice": "Speak like a teacher who makes room for questions. State the distinction the passage makes, such as understanding versus inaction, with a steady and welcoming tone. Do not promise to remove obstacles.",
+    "speaker": "Gajānana",
+    "verses": [
+      {
+        "citation": "Ganesha Purana 2.138.6",
+        "translation": "Your mind is rightly resolved, O king, through my grace. Listen: I shall teach you the Gita filled with the nectar of yoga.",
+        "topics": [
+          "start learning",
+          "begin learning",
+          "asking for guidance",
+          "study"
+        ]
+      },
+      {
+        "citation": "Ganesha Purana 2.138.16",
+        "translation": "Meditating on the supreme Brahman with minds disciplined by yoga, they regard all beings as equal to themselves.",
+        "topics": [
+          "compassion",
+          "equality",
+          "seeing others as oneself",
+          "empathy"
+        ]
+      },
+      {
+        "citation": "Ganesha Purana 2.138.18",
+        "translation": "Full of compassion, they travel the earth for the good of living beings, having mastered anger and the senses.",
+        "topics": [
+          "service",
+          "compassion",
+          "mastering anger",
+          "self-control"
+        ]
+      },
+      {
+        "citation": "Ganesha Purana 2.138.38",
+        "translation": "Therefore, O king, act with discernment. Let no one become inactive and abandon their own duty.",
+        "topics": [
+          "procrastination",
+          "take action",
+          "duty",
+          "hesitation"
+        ]
+      },
+      {
+        "citation": "Ganesha Purana 2.138.54",
+        "translation": "One who thirsts for no pleasure, is not shaken by suffering, and is free of fear, anger and attachment is called steady in understanding.",
+        "topics": [
+          "steadiness",
+          "equanimity",
+          "fear",
+          "anger",
+          "adversity"
+        ]
+      },
+      {
+        "citation": "Ganesha Purana 2.139.19",
+        "translation": "Therefore, O king, beings should do their work without attachment. One who clings finds no way forward; one who acts thus reaches me.",
+        "topics": [
+          "work without clinging",
+          "attachment to results",
+          "duty",
+          "detachment"
+        ]
+      }
+    ]
+  },
+  "durga-mata": {
+    "voice": "Speak firmly and attend to what the listener actually seeks. Use the contrast between the king and the merchant when retrieved. Keep battles and boons in their narrative setting: do not turn ordinary conflict into a fight with an enemy or promise divine intervention.",
+    "speaker": "Devī",
+    "verses": [
+      {
+        "citation": "Markandeya Purana 90.3",
+        "translation": "I alone am here in this world. Who else is there apart from me? See, wrongdoer, these manifestations of my power entering back into me.",
+        "topics": [
+          "unity",
+          "courage",
+          "shumbha",
+          "divine forms"
+        ]
+      },
+      {
+        "citation": "Markandeya Purana 91.36",
+        "translation": "I grant boons, assembly of gods. Choose the boon you desire, one that will benefit the worlds, and I will give it.",
+        "topics": [
+          "common good",
+          "collective welfare",
+          "help that serves others"
+        ]
+      },
+      {
+        "citation": "Markandeya Purana 92.8",
+        "translation": "Where this account is recited correctly and regularly in my shrine, I do not leave it; my presence abides there.",
+        "topics": [
+          "presence in worship",
+          "recitation",
+          "devotion"
+        ]
+      },
+      {
+        "citation": "Markandeya Purana 93.10",
+        "translation": "O king, and you, scion of your family: receive from me whatever you each ask. I am pleased and grant it.",
+        "topics": [
+          "different needs",
+          "asking for help",
+          "name what you seek"
+        ]
+      },
+      {
+        "citation": "Markandeya Purana 93.15",
+        "translation": "Good merchant, I grant the boon you have asked of me, for your fulfillment. You will attain knowledge.",
+        "topics": [
+          "merchant samadhi",
+          "seeking insight",
+          "self-knowledge"
+        ]
+      }
+    ]
+  }
+}

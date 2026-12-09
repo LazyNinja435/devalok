@@ -53,6 +53,40 @@ class ScriptureMcpTest(unittest.TestCase):
         self.assertTrue(invalid["isError"])
         self.assertFalse(scoped.get("isError", False))
 
+    def test_context_requires_matching_speaker_and_translation(self):
+        questions = [
+            ("Mahadev", "How do I learn to be more patient?", "Shiva", "13.20"),
+            ("Shiva", "What is anger?", "Shiva", "14.14"),
+            ("Shiva", "how do I configure a printer?", None, None),
+            ("Krishna", "How can I stop worrying about the outcome?", "Krishna", "2.47"),
+            ("Rama", "How do I keep a promise?", "Rama", "2.18.33"),
+            ("Hanuman", "How can I reassure someone?", "Hanuman", "5.28.19"),
+            ("Ganapati", "How do I begin learning?", "Gajānana", "2.138.6"),
+            ("Durga", "How can I find courage?", "Devī", "90.3"),
+            ("Shiva", "What does Bhagavad Gita 2.47 say?", None, None),
+            ("Shiva", "Shiva Gita 13.2", None, None),
+            ("Shiva", "Shiva Gita 13.23", "Shiva", "13.23"),
+        ]
+        calls = [dict(jsonrpc="2.0", id=i, method="tools/call",
+                      params={"name": "deity_context", "arguments": {"deity": deity, "question": question}})
+                 for i, (deity, question, _, _) in enumerate(questions)]
+        p = subprocess.run([sys.executable, str(SERVER / "server.py")],
+                           input="".join(json.dumps(c) + "\n" for c in calls),
+                           capture_output=True, text=True, check=True, timeout=20)
+        for line, (_, question, speaker, locator) in zip(p.stdout.splitlines(), questions, strict=True):
+            with self.subTest(question=question):
+                ctx = json.loads(line)["result"]["structuredContent"]
+                self.assertEqual(ctx["status"], "ok" if speaker else "no_source")
+                if not speaker:
+                    self.assertEqual(ctx["passages"], [])
+                    continue
+                self.assertIn(locator, [p["locator"] for p in ctx["passages"]])
+                for passage in ctx["passages"]:
+                    self.assertEqual(passage["speaker"], speaker)
+                    self.assertTrue(passage["translation"])
+                    self.assertEqual(passage["translation_language"], "en")
+                    self.assertTrue(passage["source_url"].startswith("https://"))
+
     def test_stdio_tools(self):
         calls = [
             ("list_texts", {}),
@@ -94,7 +128,7 @@ class ScriptureMcpTest(unittest.TestCase):
                      if (item := json.loads(line))}
         self.assertEqual(responses[0]["protocolVersion"], "2025-11-25")
         self.assertEqual({tool["name"] for tool in responses[1]["tools"]},
-                         {"list_texts", "search_passages", "get_passage", "list_deities", "deity_persona"})
+                         {"list_texts", "search_passages", "get_passage", "list_deities", "deity_persona", "deity_context"})
         results = [responses[i]["structuredContent"] for i in range(2, 2 + len(calls))]
         self.assertEqual(len(results[0]["texts"]), 7)
         self.assertEqual([p["locator"] for p in results[1]["passages"]], ["2.46", "2.47", "2.48"])
