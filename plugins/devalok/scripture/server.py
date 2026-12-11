@@ -18,7 +18,7 @@ def tool(name, description, properties, required):
 
 
 TOOLS = [
-    tool("deity_context", "First choice for a devotional question. Retrieve the selected deity's voice and topical passages with verified speaker, original text, working English translation and citation. Returns archive candidates when a citation or original-language query is supplied. no_source means no curated match, not a refusal: verify archive findings or answer in character as reflection without invented scripture.", {
+    tool("deity_context", "First choice for a devotional question. Follow the result's guidance for short, in-character prose, not verse-by-verse study notes. Retrieve the selected deity's voice and topical passages with verified speaker, original text, working English translation and citation. Returns archive candidates when a citation or original-language query is supplied. no_source means no curated match, not a refusal: verify archive findings or answer in character as reflection without invented scripture.", {
         "deity": TEXT,
         "question": TEXT,
         "topic": dict(TEXT, description="Optional short English rendering of the user's topic."),
@@ -71,7 +71,7 @@ def handle(request, corpus):
         return {"result": {
             "protocolVersion": version if version in VERSIONS else VERSIONS[0],
             "capabilities": {"tools": {}},
-            "serverInfo": {"name": "devalok-scripture", "version": "0.4.1"},
+            "serverInfo": {"name": "devalok-scripture", "version": "0.4.2"},
             "instructions": PERSONA_GUIDANCE,
         }}
     if method == "ping":

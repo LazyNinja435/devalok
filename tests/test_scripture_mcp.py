@@ -59,7 +59,7 @@ class ScriptureMcpTest(unittest.TestCase):
             ("Shiva", "What is anger?", "Shiva", "14.14"),
             ("Shiva", "how do I configure a printer?", None, None),
             ("Krishna", "How can I stop worrying about the outcome?", "Krishna", "2.47"),
-            ("Krishna", "Why do some people suffer more than others?", "Krishna", "2.14"),
+            ("Krishna", "Why do some people suffer more than others?", "Krishna", "6.32"),
             ("Rama", "How do I keep a promise?", "Rama", "2.18.33"),
             ("Hanuman", "How can I reassure someone?", "Hanuman", "5.28.19"),
             ("Ganapati", "How do I begin learning?", "Gajānana", "2.138.6"),
@@ -82,6 +82,13 @@ class ScriptureMcpTest(unittest.TestCase):
                     self.assertEqual(ctx["passages"], [])
                     continue
                 self.assertIn(locator, [p["locator"] for p in ctx["passages"]])
+                if locator == "6.32":
+                    first = ctx["passages"][0]
+                    self.assertEqual(first["locator"], "6.32")
+                    self.assertIn("two flowers", first["reflection_hint"])
+                    self.assertIn("not a Gita metaphor", first["reflection_hint"])
+                    self.assertIn("one quiet inline-linked reference", ctx["guidance"])
+
                 for passage in ctx["passages"]:
                     self.assertEqual(passage["speaker"], speaker)
                     self.assertTrue(passage["translation"])

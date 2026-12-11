@@ -22,7 +22,7 @@ From the CLI, use `codex plugin add devalok@devalok` after adding the marketplac
 codex plugin marketplace add LazyNinja435/devalok --ref main
 ```
 
-The preview is version 0.5.3 and includes six deities. The [Shirdi Sai Baba draft](plugins/devalok/drafts/shirdi-sai-baba/) is kept separately while the complete Marathi archive is pending.
+The preview is version 0.5.4 and includes six deities. The [Shirdi Sai Baba draft](plugins/devalok/drafts/shirdi-sai-baba/) is kept separately while the complete Marathi archive is pending.
 
 ## Scripture lookup in any conversation language
 
@@ -48,7 +48,7 @@ Those candidates are not verified deity quotations. Use `search_passages` and
 `get_passage` to check further. For devotional questions, `no_source` means no
 curated match, not a refusal: the client can respond in character as a
 scripture-inspired reflection without inventing a verse or attribution.
-Exact quotation requests still require verification.
+Default devotional replies lead with the answer and use one relevant verified citation when possible, with no verse-by-verse breakdown unless requested. Exact quotation requests still require verification.
 
 ## Verify
 
