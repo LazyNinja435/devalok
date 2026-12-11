@@ -22,7 +22,7 @@ From the CLI, use `codex plugin add devalok@devalok` after adding the marketplac
 codex plugin marketplace add LazyNinja435/devalok --ref main
 ```
 
-The preview is version 0.5.5 and includes six deities. The [Shirdi Sai Baba draft](plugins/devalok/drafts/shirdi-sai-baba/) is kept separately while the complete Marathi archive is pending.
+The preview is version 0.5.6 and includes six deities. The [Shirdi Sai Baba draft](plugins/devalok/drafts/shirdi-sai-baba/) is kept separately while the complete Marathi archive is pending.
 
 ## Scripture lookup in any conversation language
 
@@ -36,12 +36,10 @@ Add the public MCP endpoint above to any compatible client with no authenticatio
 `list_deities` returns the six published personas, their aliases, themes, and source works.
 `deity_persona` returns the requested persona's skill and bundled dialogue guide.
 
-For “Krishna, how do I overcome this challenge?”, call `deity_context` with the
-named deity and question. For an unnamed philosophical question suited to
-this perspective, use `list_deities` to choose a voice first. Each supported
+For devotional questions, call `list_deities` → `list_texts` → `search_passages` → `get_passage` → `deity_context`. Choose the requested published figure and its work, or a relevant published figure if none is named or the requested figure is unavailable. Disclose any substitution. Translate the full question before the search if needed, then send the original `question`, the full `question_en` translation, and the verified `citation` if available. Respond in the original language. Each supported
 passage includes its verified speaker, original text, Devalok working English
 translation, and edition link. A match may be limited to the original scene.
-Use optional `topic` for a short English rendering, or `archive_query` for an
+Use optional `topic` for a secondary search hint, or `archive_query` for an
 original-language token or phrase to search the full relevant works. Exact
 citations outside the curated index can also return archive candidates.
 Those candidates are not verified deity quotations. Use `search_passages` and

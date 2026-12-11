@@ -1,7 +1,7 @@
 // The build prepends the corpus data and tool schemas from the Python server.
 const SITE_VERSION = "2026-07-28";
 const HTTP_VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26"];
-const serverInfo = { name: "devalok-scripture", version: "0.4.3" };
+const serverInfo = { name: "devalok-scripture", version: "0.4.4" };
 const capabilities = { tools: {} };
 const combining = new Set(data.combining);
 const editions = new Map(data.texts.texts.map(edition => [edition.id, edition]));
@@ -173,12 +173,12 @@ function validate(args, schema) {
   }
 }
 
-async function groundedContext({ deity, question, topic, limit = 3, archive_query }) {
+async function groundedContext({ deity, question, topic, limit = 3, archive_query, question_en, citation }) {
   const alias = aliasKey(deity);
   const id = Object.hasOwn(data.deityAliases, alias) ? data.deityAliases[alias] : null;
   if (!id || !Object.hasOwn(data.grounded, id)) throw new InputError("No published persona for " + deity + ". Use list_deities.");
   const profile = data.grounded[id];
-  const normalized = key(question);
+  const normalized = key(citation || question);
   let locators = [...normalized.matchAll(/(?<![.0-9])[0-9]+(?:[.:][0-9]+){1,2}(?![.0-9])/g)]
     .map(([number]) => number.replaceAll(":", "."));
   const escaped = term => Array.from(term, c => /[\p{L}\p{N}\p{M} -]/u.test(c) ? c : "\\" + c).join("");
@@ -186,6 +186,9 @@ async function groundedContext({ deity, question, topic, limit = 3, archive_quer
     .filter(([work, aliases]) => [work, ...aliases].some(name => new RegExp("(?<![\\p{L}\\p{N}_])" + escaped(key(name)) + "(?![\\p{L}\\p{N}_])", "u").test(normalized)))
     .map(([work]) => ({ "ganesha-gita": "ganesha-purana", "markandeya-purana": "devi-mahatmya" })[work] ?? work);
   const exact = /^(.+?) (\d+(?: *[.:] *\d+){1,2})(?: *[-–] *(\d+))?$/.exec(normalized);
+  if (citation && (!exact || !Object.hasOwn(data.aliases, aliasKey(exact[1])) || (exact[3] && Number(exact[3]) !== Number(exact[2].match(/\d+/g).at(-1))))) {
+    throw new InputError("Pass one verified verse locator as citation.");
+  }
   if (exact) {
     const name = aliasKey(exact[1]);
     if (Object.hasOwn(data.aliases, name)) {
@@ -200,11 +203,12 @@ async function groundedContext({ deity, question, topic, limit = 3, archive_quer
       locators = [location.join(".")];
     }
   }
-  const words = " " + key(topic || question).replace(/[^\p{L}\p{N}\p{M}_-]+/gu, " ") + " ";
+  const words = value => " " + key(value).replace(/[^\p{L}\p{N}\p{M}_-]+/gu, " ") + " ";
+  const primary = words(question_en || question), hint = words(topic || "");
   const passages = profile.verses.map(({topics, passage}) => {
     const score = locators.length
       ? Number(locators.includes(passage.locator) && (!requestedWorks.length || requestedWorks.includes(passage.work)))
-      : topics.reduce((total, term) => total + (words.includes(" " + term + " ") ? Array.from(term).length : 0), 0);
+      : topics.reduce((total, term) => total + (Array.from(term).length * (primary.includes(" " + term + " ") ? 3 : hint.includes(" " + term + " ") ? 1 : 0)), 0);
     return { score, passage };
   }).filter(({score}) => score > 0).sort((a,b) => b.score - a.score).slice(0,limit).map(({passage}) => passage);
   const scope = data.scopes[id];

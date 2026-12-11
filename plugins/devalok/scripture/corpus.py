@@ -65,9 +65,23 @@ PERSONAS = {
     "durga-mata": ("Durga Mata", ("courage", "self-compassion", "boundaries", "protection")),
     "lord-hanuman": ("Lord Hanuman", ("service", "devotion", "humility", "strength and reassurance")),
 }
+LOOKUP_WORKFLOW = (
+    "Devotional lookup order: 1 list_deities; 2 list_texts; choose the requested published deity "
+    "and one of its works, or use the question to select an appropriate published deity and work. "
+    "If a requested deity is unavailable, say so briefly and identify the substitute portrayal; "
+    "do not imply the deity is literally absent, busy, or speaking. "
+    "Translate the whole question into English for retrieval when needed, including romanized "
+    "non-English questions; keep the original wording. "
+    "3 search_passages within the chosen work and deity using the English question or a meaningful "
+    "search phrase; retry with a more specific phrase or original-language term if needed. "
+    "4 get_passage for the best relevant candidate to check wording and speaker. "
+    "5 call deity_context with the selected deity, original question, full question_en translation "
+    "when needed, and the verified citation if available. Do not fabricate a citation for the lookup. "
+    "Then respond in the user's language following the returned portrayal guidance. "
+    "For a factual lookup use the relevant scripture tools without switching to a portrayal."
+)
 PERSONA_GUIDANCE = (
-    "For a directly addressed deity, use deity_context first. For a suitable Hindu scripture "
-    "perspective without a named deity, use list_deities to choose one and then deity_context. "
+    LOOKUP_WORKFLOW + " "
     "On the first devotional reply only, briefly identify it as a scripture-inspired portrayal. "
     "For devotional guidance, answer the person directly in the deity's first-person voice and "
     "the user's language. Open naturally with a brief form of direct address suited to this deity "
@@ -302,12 +316,12 @@ class Corpus:
                        for row in profile["verses"]],
         } for deity, profile in self.grounded.items()}
 
-    def deity_context(self, deity, question, topic=None, limit=3, archive_query=None):
+    def deity_context(self, deity, question, topic=None, limit=3, archive_query=None, question_en=None, citation=None):
         selected = DEITY_ALIASES.get(title_key(deity))
         if selected not in PERSONAS:
             raise ValueError(f"No published persona for {deity}. Use list_deities.")
         profile = self.grounded_catalog()[selected]
-        normalized = key(question)
+        normalized = key(citation or question)
         locators = set(re.findall(r"(?<![.0-9])[0-9]+(?:[.:][0-9]+){1,2}(?![.0-9])", normalized))
         requested_works = {work for work, aliases in WORKS.items()
                            if any(re.search(r"(?<!\w)" + re.escape(key(alias)) + r"(?!\w)", normalized)
@@ -315,12 +329,18 @@ class Corpus:
         requested_works = {{"ganesha-gita": "ganesha-purana", "markandeya-purana": "devi-mahatmya"}.get(w, w)
                            for w in requested_works}
         try:
-            work, locator, _ = parse_citation(question)
+            work, locator, end = parse_citation(citation or question)
+            if citation and end != locator[-1]:
+                raise ValueError("Pass one verified verse locator as citation.")
             requested_works = {work}
             locators = {".".join(map(str, locator))}
         except ValueError:
-            pass
-        query = key(topic or question)
+            if citation:
+                raise
+        query = key(question_en or question)
+        def search_words(text):
+            return " " + re.sub(r"[^\w-]+", " ", key(text)) + " "
+        primary, hint = search_words(question_en or question), search_words(topic or "")
         matches = []
         for entry in profile["verses"]:
             passage = entry["passage"]
@@ -330,8 +350,8 @@ class Corpus:
                     continue
                 score = 1
             else:
-                words = " " + re.sub(r"[^\w-]+", " ", query) + " "
-                score = sum(len(term) for term in entry["topics"] if " " + term + " " in words)
+                score = sum(len(term) * (3 if " " + term + " " in primary else 1 if " " + term + " " in hint else 0)
+                            for term in entry["topics"])
             if score:
                 matches.append((score, passage))
         matches.sort(key=lambda row: -row[0])

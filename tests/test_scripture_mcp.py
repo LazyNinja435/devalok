@@ -64,7 +64,7 @@ class ScriptureMcpTest(unittest.TestCase):
             ("Hanuman", "How can I reassure someone?", "Hanuman", "5.28.19"),
             ("Ganapati", "How do I begin learning?", "Gajānana", "2.138.6"),
             ("Durga", "How can I find courage?", "Devī", "90.3"),
-            ("Durga", "How do I learn to love someone unconditionally like you love us?", None, None),
+            ("Durga", "How do I learn to love someone unconditionally like you love us?", "Devī", "93.10"),
             ("Shiva", "What does Bhagavad Gita 2.47 say?", None, None),
             ("Shiva", "Shiva Gita 13.2", None, None),
             ("Shiva", "Shiva Gita 13.23", "Shiva", "13.23"),
@@ -118,6 +118,33 @@ class ScriptureMcpTest(unittest.TestCase):
         self.assertTrue(all(p["work"] in search["source_works"] for p in search["archive_candidates"]))
         self.assertEqual(wrong_deity["archive_candidates"], [])
         self.assertIn("still answer a devotional question in character", exact["guidance"])
+
+    def test_multilingual_workflow_and_verified_citation(self):
+        question_en = "What is the purpose of life if we are all going to die, and some die very early?"
+        calls = [
+            ("list_deities", {}), ("list_texts", {}),
+            ("search_passages", {"deity": "Shiva", "work": "Shiva Gita", "query": question_en}),
+            ("get_passage", {"citation": "Shiva Gita 14.7"}),
+            ("deity_context", {"deity": "Shiva", "question": "జీవితం యొక్క ఉద్దేశం ఏమిటి?", "question_en": question_en, "citation": "Shiva Gita 14.7"}),
+            ("deity_context", {"deity": "Shiva", "question": "jeevitham yokka uddesam emiti?", "question_en": question_en}),
+            ("deity_context", {"deity": "Durga", "question": "how to learn to love someone unconditionally like you love us?", "topic": "unconditional love and devotion"}),
+            ("deity_context", {"deity": "Shiva", "question": "On life", "citation": "Bhagavad Gita 2.47"}),
+        ]
+        result = subprocess.run([sys.executable, str(SERVER / "server.py")],
+            input="".join(json.dumps(dict(jsonrpc="2.0", id=i, method="tools/call",
+                params={"name": name, "arguments": args})) + "\n" for i, (name, args) in enumerate(calls)),
+            capture_output=True, text=True, check=True, timeout=20)
+        roster, texts, search, lookup, context, romanized, durga, wrong = [
+            json.loads(line)["result"]["structuredContent"] for line in result.stdout.splitlines()]
+        self.assertEqual(len(roster["deities"]), 6)
+        for reply in (search, lookup, context, romanized):
+            self.assertEqual(reply["passages"][0]["locator"], "14.7")
+            self.assertEqual(reply["passages"][0]["speaker"], "Shiva")
+        self.assertIn("Related scene only", durga["passages"][0]["reflection_hint"])
+        self.assertEqual(durga["passages"][0]["locator"], "93.10")
+        self.assertNotIn("92.8", [p["locator"] for p in durga["passages"]])
+        self.assertEqual(wrong["status"], "no_source")
+        self.assertEqual(wrong["archive_candidates"], [])
 
     def test_stdio_tools(self):
         calls = [
