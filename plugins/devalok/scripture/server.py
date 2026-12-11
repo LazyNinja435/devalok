@@ -71,7 +71,7 @@ def handle(request, corpus):
         return {"result": {
             "protocolVersion": version if version in VERSIONS else VERSIONS[0],
             "capabilities": {"tools": {}},
-            "serverInfo": {"name": "devalok-scripture", "version": "0.4.2"},
+            "serverInfo": {"name": "devalok-scripture", "version": "0.4.3"},
             "instructions": PERSONA_GUIDANCE,
         }}
     if method == "ping":

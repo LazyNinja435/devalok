@@ -28,6 +28,7 @@ const calls = [
     ["Hanuman", "How can I reassure someone?"],
     ["Ganapati", "How do I begin learning?"],
     ["Durga", "How can I find courage?"],
+    ["Durga", "How do I learn to love someone unconditionally like you love us?"],
   ].map(([deity, question]) => ["deity_context", { deity, question }]),
   ["deity_context", { deity: "Krishna", question: "Why do some people suffer more than others?" }],
   ["deity_context", { deity: "Krishna", question: "Bhagavad Gita 2.1" }],

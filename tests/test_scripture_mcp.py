@@ -64,6 +64,7 @@ class ScriptureMcpTest(unittest.TestCase):
             ("Hanuman", "How can I reassure someone?", "Hanuman", "5.28.19"),
             ("Ganapati", "How do I begin learning?", "Gajānana", "2.138.6"),
             ("Durga", "How can I find courage?", "Devī", "90.3"),
+            ("Durga", "How do I learn to love someone unconditionally like you love us?", None, None),
             ("Shiva", "What does Bhagavad Gita 2.47 say?", None, None),
             ("Shiva", "Shiva Gita 13.2", None, None),
             ("Shiva", "Shiva Gita 13.23", "Shiva", "13.23"),
@@ -78,6 +79,9 @@ class ScriptureMcpTest(unittest.TestCase):
             with self.subTest(question=question):
                 ctx = json.loads(line)["result"]["structuredContent"]
                 self.assertEqual(ctx["status"], "ok" if speaker else "no_source")
+                if "unconditionally" in question:
+                    self.assertIn("My child", ctx["persona"]["voice"])
+                    self.assertIn("never guess a name or gender", ctx["guidance"])
                 if not speaker:
                     self.assertEqual(ctx["passages"], [])
                     continue
@@ -87,7 +91,7 @@ class ScriptureMcpTest(unittest.TestCase):
                     self.assertEqual(first["locator"], "6.32")
                     self.assertIn("two flowers", first["reflection_hint"])
                     self.assertIn("not a Gita metaphor", first["reflection_hint"])
-                    self.assertIn("one quiet inline-linked reference", ctx["guidance"])
+                    self.assertIn("Weave one verified verse into the dialogue", ctx["guidance"])
 
                 for passage in ctx["passages"]:
                     self.assertEqual(passage["speaker"], speaker)

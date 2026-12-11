@@ -1,7 +1,7 @@
 // The build prepends the corpus data and tool schemas from the Python server.
 const SITE_VERSION = "2026-07-28";
 const HTTP_VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26"];
-const serverInfo = { name: "devalok-scripture", version: "0.4.2" };
+const serverInfo = { name: "devalok-scripture", version: "0.4.3" };
 const capabilities = { tools: {} };
 const combining = new Set(data.combining);
 const editions = new Map(data.texts.texts.map(edition => [edition.id, edition]));
