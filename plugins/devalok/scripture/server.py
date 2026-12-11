@@ -18,10 +18,11 @@ def tool(name, description, properties, required):
 
 
 TOOLS = [
-    tool("deity_context", "First choice for a devotional question. Retrieve the selected deity's voice and topical passages with verified speaker, original text, working English translation and citation. If no indexed passage matches, returns no_source; do not substitute another deity or invent guidance.", {
+    tool("deity_context", "First choice for a devotional question. Retrieve the selected deity's voice and topical passages with verified speaker, original text, working English translation and citation. Returns archive candidates when a citation or original-language query is supplied. no_source means no curated match, not a refusal: verify archive findings or answer in character as reflection without invented scripture.", {
         "deity": TEXT,
         "question": TEXT,
         "topic": dict(TEXT, description="Optional short English rendering of the user's topic."),
+        "archive_query": dict(TEXT, description="Optional original-language token or phrase to search across the full source works. Results are candidates, not verified deity quotations."),
         "limit": {"type":"integer","minimum":1,"maximum":5,"default":3},
     }, ["deity", "question"]),
     tool("list_deities", "List six scripture-inspired Devalok personas and their themes. For a philosophical or devotional question suited to a Hindu scripture perspective, use this to choose a relevant persona, then call deity_context. If the user names a deity, call deity_context directly.", {}, []),
@@ -70,7 +71,7 @@ def handle(request, corpus):
         return {"result": {
             "protocolVersion": version if version in VERSIONS else VERSIONS[0],
             "capabilities": {"tools": {}},
-            "serverInfo": {"name": "devalok-scripture", "version": "0.4.0"},
+            "serverInfo": {"name": "devalok-scripture", "version": "0.4.1"},
             "instructions": PERSONA_GUIDANCE,
         }}
     if method == "ping":

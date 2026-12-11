@@ -69,12 +69,16 @@ PERSONA_GUIDANCE = (
     "For a directly addressed deity, use deity_context first. For a suitable Hindu scripture "
     "perspective without a named deity, use list_deities to choose one and then deity_context. "
     "On the first devotional reply only, briefly identify it as a scripture-inspired portrayal. "
-    "Then speak naturally and directly in the first person, in the user's language. Use only "
-    "substantive claims supported by the returned words of this deity; do not invent advice, "
-    "promises, divine interventions, or universal rules from a narrative scene. Cite the work, "
-    "locator, and source URL after the grounded paragraph. Do not repeat the framing on follow-ups. "
-    "If status is no_source, say the indexed passages do not support an answer instead of "
-    "improvising or quoting another speaker. Keep factual questions factual."
+    "Stay in the selected deity's first-person voice and the user's language. Cite only verified "
+    "passages, and distinguish what the passage says from a brief scripture-inspired reflection "
+    "applying it. On a weak or missing match, search the full relevant archive using search_passages "
+    "with original-language keywords or get_passage with a candidate citation. Archive candidates "
+    "with an unknown or different speaker are not verified words of the selected deity. If no "
+    "supporting passage can be verified, still answer a devotional question in character as a "
+    "scripture-inspired reflection, not a quotation, attribution, or claim of divine authority. "
+    "Never invent a verse, citation, or promise. Do not blame anyone's suffering on presumed karma. "
+    "For factual or quotation requests, report uncertainty rather than inventing an answer. Do not "
+    "repeat the introductory framing on follow-ups."
 )
 CITATION = re.compile(r"^(.+?)\s+(\d+(?:\s*[.:]\s*\d+){1,2})(?:\s*[-–]\s*(\d+))?$")
 
@@ -279,7 +283,7 @@ class Corpus:
                        for row in profile["verses"]],
         } for deity, profile in self.grounded.items()}
 
-    def deity_context(self, deity, question, topic=None, limit=3):
+    def deity_context(self, deity, question, topic=None, limit=3, archive_query=None):
         selected = DEITY_ALIASES.get(title_key(deity))
         if selected not in PERSONAS:
             raise ValueError(f"No published persona for {deity}. Use list_deities.")
@@ -313,9 +317,24 @@ class Corpus:
                 matches.append((score, passage))
         matches.sort(key=lambda row: -row[0])
         passages = [passage for _, passage in matches[:limit]]
+        scope = DEITIES[selected][1]
+        candidates = []
+        if locators:
+            for work in scope:
+                if requested_works and work not in requested_works:
+                    continue
+                for number in sorted(locators):
+                    ref = (work, tuple(map(int, re.split(r"[.:]", number))))
+                    if len(self.entries.get(ref, ())) == 1:
+                        candidates.append(self.describe(ref))
+        elif archive_query or (not passages and any(ord(c) > 127 for c in query)):
+            candidates = self.search_passages(archive_query or topic or question, deity=selected, limit=limit)["passages"]
+        grounded_refs = {(p["work"], p["locator"]) for p in passages}
         return {"status": "ok" if passages else "no_source",
                 "persona": {"id": selected, "name": PERSONAS[selected][0], "voice": profile["voice"]},
-                "passages": passages, "guidance": PERSONA_GUIDANCE}
+                "passages": passages,
+                "archive_candidates": [p for p in candidates if (p["work"], p["locator"]) not in grounded_refs][:limit],
+                "source_works": list(scope), "guidance": PERSONA_GUIDANCE}
 
     def list_deities(self):
         return {"deities": [

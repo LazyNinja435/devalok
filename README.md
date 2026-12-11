@@ -22,7 +22,7 @@ From the CLI, use `codex plugin add devalok@devalok` after adding the marketplac
 codex plugin marketplace add LazyNinja435/devalok --ref main
 ```
 
-The preview is version 0.5.2 and includes six deities. The [Shirdi Sai Baba draft](plugins/devalok/drafts/shirdi-sai-baba/) is kept separately while the complete Marathi archive is pending.
+The preview is version 0.5.3 and includes six deities. The [Shirdi Sai Baba draft](plugins/devalok/drafts/shirdi-sai-baba/) is kept separately while the complete Marathi archive is pending.
 
 ## Scripture lookup in any conversation language
 
@@ -40,10 +40,15 @@ For “Krishna, how do I overcome this challenge?”, call `deity_context` with 
 named deity and question. For an unnamed philosophical question suited to
 this perspective, use `list_deities` to choose a voice first. Each supported
 passage includes its verified speaker, original text, Devalok working English
-translation, and edition link. A match may be limited to the original scene;
-no match returns `no_source`, not a cross-deity or improvised answer. The
-client writes the response. Include optional `topic` for a short English
-rendering of a question asked in another language.
+translation, and edition link. A match may be limited to the original scene.
+Use optional `topic` for a short English rendering, or `archive_query` for an
+original-language token or phrase to search the full relevant works. Exact
+citations outside the curated index can also return archive candidates.
+Those candidates are not verified deity quotations. Use `search_passages` and
+`get_passage` to check further. For devotional questions, `no_source` means no
+curated match, not a refusal: the client can respond in character as a
+scripture-inspired reflection without inventing a verse or attribution.
+Exact quotation requests still require verification.
 
 ## Verify
 

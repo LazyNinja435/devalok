@@ -1,7 +1,7 @@
 // The build prepends the corpus data and tool schemas from the Python server.
 const SITE_VERSION = "2026-07-28";
 const HTTP_VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26"];
-const serverInfo = { name: "devalok-scripture", version: "0.4.0" };
+const serverInfo = { name: "devalok-scripture", version: "0.4.1" };
 const capabilities = { tools: {} };
 const combining = new Set(data.combining);
 const editions = new Map(data.texts.texts.map(edition => [edition.id, edition]));
@@ -173,7 +173,7 @@ function validate(args, schema) {
   }
 }
 
-function groundedContext({ deity, question, topic, limit = 3 }) {
+async function groundedContext({ deity, question, topic, limit = 3, archive_query }) {
   const alias = aliasKey(deity);
   const id = Object.hasOwn(data.deityAliases, alias) ? data.deityAliases[alias] : null;
   if (!id || !Object.hasOwn(data.grounded, id)) throw new InputError("No published persona for " + deity + ". Use list_deities.");
@@ -207,9 +207,24 @@ function groundedContext({ deity, question, topic, limit = 3 }) {
       : topics.reduce((total, term) => total + (words.includes(" " + term + " ") ? Array.from(term).length : 0), 0);
     return { score, passage };
   }).filter(({score}) => score > 0).sort((a,b) => b.score - a.score).slice(0,limit).map(({passage}) => passage);
+  const scope = data.scopes[id];
+  let candidates = [];
+  if (locators.length) {
+    for (const work of scope) {
+      if (requestedWorks.length && !requestedWorks.includes(work)) continue;
+      const rows = await readWork(work);
+      for (const locator of [...new Set(locators)].sort()) {
+        const row = rows[locator];
+        if (row) candidates.push(describe(work, locator, row));
+      }
+    }
+  } else if (archive_query || (!passages.length && /[^\x00-\x7f]/u.test(key(topic || question)))) {
+    candidates = (await searchPassages({ query: archive_query || topic || question, deity: id, limit })).passages;
+  }
   return { status: passages.length ? "ok" : "no_source",
     persona: { id, name: data.personas[id].name, voice: profile.voice },
-    passages, guidance: data.deityCatalog.guidance };
+    passages, archive_candidates: candidates.filter(p => !passages.some(g => p.work === g.work && p.locator === g.locator)).slice(0, limit),
+    source_works: scope, guidance: data.deityCatalog.guidance };
 }
 
 const handlers = new Map([

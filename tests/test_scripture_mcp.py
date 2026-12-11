@@ -59,6 +59,7 @@ class ScriptureMcpTest(unittest.TestCase):
             ("Shiva", "What is anger?", "Shiva", "14.14"),
             ("Shiva", "how do I configure a printer?", None, None),
             ("Krishna", "How can I stop worrying about the outcome?", "Krishna", "2.47"),
+            ("Krishna", "Why do some people suffer more than others?", "Krishna", "2.14"),
             ("Rama", "How do I keep a promise?", "Rama", "2.18.33"),
             ("Hanuman", "How can I reassure someone?", "Hanuman", "5.28.19"),
             ("Ganapati", "How do I begin learning?", "Gajānana", "2.138.6"),
@@ -86,6 +87,26 @@ class ScriptureMcpTest(unittest.TestCase):
                     self.assertTrue(passage["translation"])
                     self.assertEqual(passage["translation_language"], "en")
                     self.assertTrue(passage["source_url"].startswith("https://"))
+
+    def test_archive_candidates_stay_separate_from_verified_words(self):
+        calls = [
+            {"deity": "Krishna", "question": "Bhagavad Gita 2.1"},
+            {"deity": "Krishna", "question": "A thought on the nature of sorrow", "archive_query": "दुःख"},
+            {"deity": "Shiva", "question": "Bhagavad Gita 2.1"},
+        ]
+        result = subprocess.run([sys.executable, str(SERVER / "server.py")],
+            input="".join(json.dumps(dict(jsonrpc="2.0", id=i, method="tools/call",
+                params={"name": "deity_context", "arguments": args})) + "\n" for i, args in enumerate(calls)),
+            capture_output=True, text=True, check=True, timeout=20)
+        exact, search, wrong_deity = [json.loads(line)["result"]["structuredContent"] for line in result.stdout.splitlines()]
+        self.assertEqual(exact["status"], "no_source")
+        self.assertEqual(exact["passages"], [])
+        self.assertEqual(exact["archive_candidates"][0]["locator"], "2.1")
+        self.assertIsNone(exact["archive_candidates"][0]["speaker"])
+        self.assertTrue(search["archive_candidates"])
+        self.assertTrue(all(p["work"] in search["source_works"] for p in search["archive_candidates"]))
+        self.assertEqual(wrong_deity["archive_candidates"], [])
+        self.assertIn("still answer a devotional question in character", exact["guidance"])
 
     def test_stdio_tools(self):
         calls = [
